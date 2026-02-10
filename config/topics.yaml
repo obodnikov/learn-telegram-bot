@@ -282,3 +282,55 @@ topics:
   #
   #   # Note: For manual topics, the examples section is optional
   #   # Questions are added via: python scripts/manage_questions.py import --file questions.json --topic <ID>
+
+  # Constitutional Knowledge Exam - Manual topics (split by category)
+  hungarian_const_history:
+    name: "Alkotmányos alapismeretek - Történelmi személyek"
+    type: manual
+    difficulty: intermediate
+    questions_per_batch: 10
+    context: |
+      Magyar történelmi személyek az alkotmányos alapismeretek vizsgához.
+      A honfoglalástól a rendszerváltásig terjedő időszak kiemelkedő politikai
+      és történelmi alakjai. Kérdések két irányban: tény→név és név→tény.
+
+  hungarian_const_literature:
+    name: "Alkotmányos alapismeretek - Irodalom"
+    type: manual
+    difficulty: intermediate
+    questions_per_batch: 10
+    context: |
+      Magyar irodalmi személyiségek az alkotmányos alapismeretek vizsgához.
+      A reneszánsztól a 20. századig terjedő időszak kiemelkedő írói és költői.
+      Kérdések két irányban: mű→szerző és szerző→mű.
+
+  hungarian_const_music:
+    name: "Alkotmányos alapismeretek - Zene"
+    type: manual
+    difficulty: intermediate
+    questions_per_batch: 8
+    context: |
+      Magyar zeneszerzők az alkotmányos alapismeretek vizsgához.
+      A 19-20. század kiemelkedő zeneszerzői és műveik.
+      Kérdések két irányban: mű→zeneszerző és zeneszerző→mű.
+
+  hungarian_const_science:
+    name: "Alkotmányos alapismeretek - Tudomány"
+    type: manual
+    difficulty: intermediate
+    questions_per_batch: 10
+    context: |
+      Magyar tudósok és feltalálók az alkotmányos alapismeretek vizsgához.
+      Kiemelkedő magyar tudósok és felfedezéseik/találmányaik.
+      Kérdések két irányban: felfedezés→tudós és tudós→felfedezés.
+
+  hungarian_const_art:
+    name: "Alkotmányos alapismeretek - Művészet"
+    type: manual
+    difficulty: intermediate
+    questions_per_batch: 8
+    context: |
+      Magyar művészek és építészek az alkotmányos alapismeretek vizsgához.
+      Festők, építészek és kiemelkedő alkotásaik.
+      Kérdések két irányban: alkotás→művész és művész→alkotás.
+

@@ -1,0 +1,403 @@
+[
+  {
+    "question_text": "Ki volt az első név szerint ismert magyar költő, aki verseit latinul írta, és akinek leghíresebb költeményei a 'Búcsú Váradtól' és 'Pannónia dicsérete'?",
+    "choice_a": "Balassi Bálint",
+    "choice_b": "Janus Pannonius",
+    "choice_c": "Zrínyi Miklós",
+    "choice_d": "Bessenyei György",
+    "correct_answer": "B",
+    "explanation": "Janus Pannonius (1432-1472) pécsi püspök volt az első név szerint ismert magyar költő és humanista. Verseit latinul írta, leghíresebb költeményei a Búcsú Váradtól és Pannónia dicsérete.",
+    "difficulty": "intermediate",
+    "tags": ["irodalom", "reneszánsz", "Janus Pannonius"]
+  },
+  {
+    "question_text": "Janus Pannonius nevéhez melyik művek fűződnek?",
+    "choice_a": "Hogy Júliára talála és Egy katonaének",
+    "choice_b": "Búcsú Váradtól és Pannónia dicsérete",
+    "choice_c": "Szigeti veszedelem",
+    "choice_d": "Ágis tragédiája",
+    "correct_answer": "B",
+    "explanation": "Janus Pannonius (1432-1472) leghíresebb költeményei a Búcsú Váradtól és Pannónia dicsérete. Ő volt az első név szerint ismert magyar költő, verseit latinul írta.",
+    "difficulty": "intermediate",
+    "tags": ["irodalom", "reneszánsz", "Janus Pannonius"]
+  },
+  {
+    "question_text": "Ki volt az első magyar költő, aki magyarul írta verseit, és akinek művei szerelmes, vitézi és istenes versekre csoportosulnak?",
+    "choice_a": "Janus Pannonius",
+    "choice_b": "Zrínyi Miklós",
+    "choice_c": "Balassi Bálint",
+    "choice_d": "Csokonai Vitéz Mihály",
+    "correct_answer": "C",
+    "explanation": "Balassi Bálint (1554-1594) a reneszánsz költészet legnagyobb alakja, az első magyar költő, aki magyarul írta verseit. Művei: Hogy Júliára talála, Egy katonaének, Adj már csendességet.",
+    "difficulty": "intermediate",
+    "tags": ["irodalom", "reneszánsz", "Balassi Bálint"]
+  },
+  {
+    "question_text": "Balassi Bálint nevéhez melyik művek fűződnek?",
+    "choice_a": "Búcsú Váradtól és Pannónia dicsérete",
+    "choice_b": "Hogy Júliára talála, Egy katonaének, Adj már csendességet",
+    "choice_c": "Szigeti veszedelem",
+    "choice_d": "Himnusz",
+    "correct_answer": "B",
+    "explanation": "Balassi Bálint (1554-1594) versei három nagy témakörre csoportosulnak: szerelmes versek (Hogy Júliára talála), vitézi énekek (Egy katonaének), istenes versek (Adj már csendességet).",
+    "difficulty": "intermediate",
+    "tags": ["irodalom", "reneszánsz", "Balassi Bálint"]
+  }
+,
+  {
+    "question_text": "Ki honosította meg az eposz műfaját a magyar irodalomban a 'Szigeti veszedelem' című művével?",
+    "choice_a": "Balassi Bálint",
+    "choice_b": "Janus Pannonius",
+    "choice_c": "Zrínyi Miklós",
+    "choice_d": "Katona József",
+    "correct_answer": "C",
+    "explanation": "Zrínyi Miklós (1620-1664) meghonosította az eposz műfaját a magyar irodalomban. Leghíresebb eposza a Szigeti veszedelem, mellyel dédapjának állít emléket, aki halálig védte Szigetvárat.",
+    "difficulty": "intermediate",
+    "tags": ["irodalom", "barokk", "Zrínyi Miklós"]
+  },
+  {
+    "question_text": "Zrínyi Miklós nevéhez melyik mű fűződik?",
+    "choice_a": "Bánk bán",
+    "choice_b": "Szigeti veszedelem",
+    "choice_c": "Toldi-trilógia",
+    "choice_d": "Az ember tragédiája",
+    "correct_answer": "B",
+    "explanation": "Zrínyi Miklós (1620-1664) leghíresebb műve a Szigeti veszedelem című eposz, amellyel dédapjának állít emléket, aki halálig védte a török túlerővel szemben Szigetvárat.",
+    "difficulty": "intermediate",
+    "tags": ["irodalom", "barokk", "Zrínyi Miklós"]
+  },
+  {
+    "question_text": "Ki volt a magyar felvilágosodás programadója, aki bécsi testőrként ismerkedett meg a felvilágosodás eszméivel?",
+    "choice_a": "Kazinczy Ferenc",
+    "choice_b": "Csokonai Vitéz Mihály",
+    "choice_c": "Bessenyei György",
+    "choice_d": "Kölcsey Ferenc",
+    "correct_answer": "C",
+    "explanation": "Bessenyei György (1746-1811) bécsi testőrként ismerkedett meg a felvilágosodás eszméivel Mária Terézia udvarában. A nyelvújítás és az Akadémia létrehozásának szószólója. Művei: Ágis tragédiája, Bihari remete.",
+    "difficulty": "intermediate",
+    "tags": ["irodalom", "felvilágosodás", "Bessenyei György"]
+  },
+  {
+    "question_text": "Bessenyei György nevéhez melyik művek fűződnek?",
+    "choice_a": "Himnusz és Szózat",
+    "choice_b": "Ágis tragédiája és Bihari remete",
+    "choice_c": "Tövisek és virágok",
+    "choice_d": "A reményhez",
+    "correct_answer": "B",
+    "explanation": "Bessenyei György (1746-1811) a magyar felvilágosodás programadója. Híres művei: Ágis tragédiája és Bihari remete. A nyelvújítás és az Akadémia létrehozásának szószólója volt.",
+    "difficulty": "intermediate",
+    "tags": ["irodalom", "felvilágosodás", "Bessenyei György"]
+  },
+  {
+    "question_text": "Ki volt a magyar nyelv megújításának és a magyar irodalom modernizálásának kiemelkedő alakja, akinek művei a 'Tövisek és virágok' és a 'Fogságom naplója'?",
+    "choice_a": "Bessenyei György",
+    "choice_b": "Kazinczy Ferenc",
+    "choice_c": "Csokonai Vitéz Mihály",
+    "choice_d": "Kölcsey Ferenc",
+    "correct_answer": "B",
+    "explanation": "Kazinczy Ferenc (1759-1831) kiemelkedő szerepet játszott a magyar nyelv megújításában és a magyar irodalom modernizálásában. Jelentős művei: Tövisek és virágok, Fogságom naplója.",
+    "difficulty": "intermediate",
+    "tags": ["irodalom", "felvilágosodás", "Kazinczy Ferenc"]
+  },
+  {
+    "question_text": "Kazinczy Ferenc nevéhez melyik művek fűződnek?",
+    "choice_a": "Ágis tragédiája és Bihari remete",
+    "choice_b": "Tövisek és virágok és Fogságom naplója",
+    "choice_c": "A reményhez és A magánossághoz",
+    "choice_d": "Himnusz",
+    "correct_answer": "B",
+    "explanation": "Kazinczy Ferenc (1759-1831) jelentős művei: Tövisek és virágok, Fogságom naplója. Kiemelkedő szerepe volt a magyar nyelv megújításában és a helyesírás kidolgozásában.",
+    "difficulty": "intermediate",
+    "tags": ["irodalom", "felvilágosodás", "Kazinczy Ferenc"]
+  },
+  {
+    "question_text": "Ki volt a magyarországi klasszicizmus egyik kiemelkedő költője, akinek jelentős költeményei 'A reményhez' és 'A magánossághoz'?",
+    "choice_a": "Kazinczy Ferenc",
+    "choice_b": "Bessenyei György",
+    "choice_c": "Csokonai Vitéz Mihály",
+    "choice_d": "Kölcsey Ferenc",
+    "correct_answer": "C",
+    "explanation": "Csokonai Vitéz Mihály (1773-1805) a magyarországi klasszicizmus egyik kiemelkedő alakja. Műveiben a klasszicizmus, rokokó és népiesség keveredett. Jelentős költeményei: A reményhez, A magánossághoz.",
+    "difficulty": "intermediate",
+    "tags": ["irodalom", "klasszicizmus", "Csokonai Vitéz Mihály"]
+  },
+  {
+    "question_text": "Csokonai Vitéz Mihály nevéhez melyik művek fűződnek?",
+    "choice_a": "Tövisek és virágok",
+    "choice_b": "A reményhez és A magánossághoz",
+    "choice_c": "Himnusz",
+    "choice_d": "Szózat",
+    "correct_answer": "B",
+    "explanation": "Csokonai Vitéz Mihály (1773-1805) jelentős költeményei: A reményhez és A magánossághoz. Műveiben több stílusirányzat keveredett: klasszicizmus, rokokó és népiesség.",
+    "difficulty": "intermediate",
+    "tags": ["irodalom", "klasszicizmus", "Csokonai Vitéz Mihály"]
+  }
+,
+  {
+    "question_text": "Ki írta a 'Bánk bán' című drámát, a 19. századi magyar irodalom egyik legjelentősebb művét?",
+    "choice_a": "Kölcsey Ferenc",
+    "choice_b": "Vörösmarty Mihály",
+    "choice_c": "Katona József",
+    "choice_d": "Madách Imre",
+    "correct_answer": "C",
+    "explanation": "Katona József (1791-1830) legfontosabb műve a Bánk bán (1815), amely történelmi alapokon nyugszik és a magyar középkorban játszódik. A hatalommal való visszaéléseket és az árulást dolgozza fel.",
+    "difficulty": "intermediate",
+    "tags": ["irodalom", "romantika", "Katona József"]
+  },
+  {
+    "question_text": "Katona József nevéhez melyik mű fűződik?",
+    "choice_a": "Himnusz",
+    "choice_b": "Bánk bán",
+    "choice_c": "Szózat",
+    "choice_d": "Az ember tragédiája",
+    "correct_answer": "B",
+    "explanation": "Katona József (1791-1830) legfontosabb műve a Bánk bán című dráma, amelyet 1815-ben írt. A darab a magyar középkorban játszódik és a hatalommal való visszaéléseket dolgozza fel.",
+    "difficulty": "intermediate",
+    "tags": ["irodalom", "romantika", "Katona József"]
+  },
+  {
+    "question_text": "Ki írta a Himnuszt, amelyet 1823. január 22-én fejezett be?",
+    "choice_a": "Vörösmarty Mihály",
+    "choice_b": "Petőfi Sándor",
+    "choice_c": "Kölcsey Ferenc",
+    "choice_d": "Arany János",
+    "correct_answer": "C",
+    "explanation": "Kölcsey Ferenc (1790-1838) írta a Himnuszt, amelyet 1823. január 22-én fejezett be. 1844 óta Erkel Ferenc zenéjével éneklik. Keletkezésének évfordulója a magyar kultúra napja.",
+    "difficulty": "intermediate",
+    "tags": ["irodalom", "romantika", "Kölcsey Ferenc", "Himnusz"]
+  },
+  {
+    "question_text": "Kölcsey Ferenc nevéhez melyik mű fűződik?",
+    "choice_a": "Szózat",
+    "choice_b": "Himnusz",
+    "choice_c": "Nemzeti dal",
+    "choice_d": "János vitéz",
+    "correct_answer": "B",
+    "explanation": "Kölcsey Ferenc (1790-1838) legismertebb műve a Himnusz, amelyet 1823. január 22-én fejezett be. A vers a nemzeti identitást és a szabadság iránti vágyat fogalmazza meg.",
+    "difficulty": "intermediate",
+    "tags": ["irodalom", "romantika", "Kölcsey Ferenc", "Himnusz"]
+  },
+  {
+    "question_text": "Ki írta a Szózatot, amelyet a Himnusz mellett második nemzeti költeményünknek tekintünk?",
+    "choice_a": "Kölcsey Ferenc",
+    "choice_b": "Petőfi Sándor",
+    "choice_c": "Vörösmarty Mihály",
+    "choice_d": "Arany János",
+    "correct_answer": "C",
+    "explanation": "Vörösmarty Mihály (1800-1855) 1836-ban írta a Szózat című ódáját, amelyet a Himnusz mellett második nemzeti költeményünknek tekintünk. Egressy Béni zenésítette meg 1843-ban.",
+    "difficulty": "intermediate",
+    "tags": ["irodalom", "romantika", "Vörösmarty Mihály", "Szózat"]
+  },
+  {
+    "question_text": "Vörösmarty Mihály nevéhez melyik művek fűződnek?",
+    "choice_a": "Himnusz és Bánk bán",
+    "choice_b": "Szózat és Csongor és Tünde",
+    "choice_c": "Nemzeti dal és János vitéz",
+    "choice_d": "Toldi-trilógia",
+    "correct_answer": "B",
+    "explanation": "Vörösmarty Mihály (1800-1855) a magyar romantikus költészet kiemelkedő alakja. Legismertebb művei: Szózat (1836, második nemzeti költeményünk) és Csongor és Tünde (dráma).",
+    "difficulty": "intermediate",
+    "tags": ["irodalom", "romantika", "Vörösmarty Mihály"]
+  }
+,
+  {
+    "question_text": "Ki írta a 'Nemzeti dal'-t és a 'János vitéz'-t, és volt az 1848/49-es forradalom meghatározó alakja?",
+    "choice_a": "Arany János",
+    "choice_b": "Vörösmarty Mihály",
+    "choice_c": "Petőfi Sándor",
+    "choice_d": "Kölcsey Ferenc",
+    "correct_answer": "C",
+    "explanation": "Petőfi Sándor (1823-1849) a legismertebb magyar költő, a magyar költészet megújítója. Március 15-én a márciusi ifjak élén keltette életre a forradalmat. Művei: Nemzeti dal, János vitéz, Szeptember végén.",
+    "difficulty": "intermediate",
+    "tags": ["irodalom", "romantika", "Petőfi Sándor"]
+  },
+  {
+    "question_text": "Petőfi Sándor nevéhez melyik művek fűződnek?",
+    "choice_a": "Himnusz és Szózat",
+    "choice_b": "Nemzeti dal, János vitéz, Szeptember végén",
+    "choice_c": "Toldi-trilógia és A walesi bárdok",
+    "choice_d": "Bánk bán és Az ember tragédiája",
+    "correct_answer": "B",
+    "explanation": "Petőfi Sándor (1823-1849) híres művei: János vitéz, Szeptember végén, Nemzeti dal, Föltámadott a tenger. A magyar költészet megújítója és az 1848-as forradalom meghatározó alakja.",
+    "difficulty": "intermediate",
+    "tags": ["irodalom", "romantika", "Petőfi Sándor"]
+  },
+  {
+    "question_text": "Ki írta a Toldi-trilógiát és 'A walesi bárdok' című költeményt?",
+    "choice_a": "Petőfi Sándor",
+    "choice_b": "Jókai Mór",
+    "choice_c": "Arany János",
+    "choice_d": "Mikszáth Kálmán",
+    "correct_answer": "C",
+    "explanation": "Arany János (1817-1882) a nemzeti irodalom egyik kiemelkedő alakja. Legismertebb művei: a Toldi-trilógia és A walesi bárdok. Műveiben a magyar történelem és népélet motívumait dolgozta fel.",
+    "difficulty": "intermediate",
+    "tags": ["irodalom", "romantika", "Arany János"]
+  },
+  {
+    "question_text": "Arany János nevéhez melyik művek fűződnek?",
+    "choice_a": "Nemzeti dal és János vitéz",
+    "choice_b": "Toldi-trilógia és A walesi bárdok",
+    "choice_c": "A kőszívű ember fiai és Az arany ember",
+    "choice_d": "Tót atyafiak és A jó palócok",
+    "correct_answer": "B",
+    "explanation": "Arany János (1817-1882) legismertebb művei: a Toldi-trilógia (eposz Toldi Miklós történetéről) és A walesi bárdok (1857, az 1848-49-es forradalom leverésének allegóriája).",
+    "difficulty": "intermediate",
+    "tags": ["irodalom", "romantika", "Arany János"]
+  },
+  {
+    "question_text": "Ki volt a legnépszerűbb magyar regényíró, aki 'A kőszívű ember fiai' című regényével megőrizte az 1848/49-es szabadságharc eseményeit?",
+    "choice_a": "Mikszáth Kálmán",
+    "choice_b": "Arany János",
+    "choice_c": "Jókai Mór",
+    "choice_d": "Móricz Zsigmond",
+    "correct_answer": "C",
+    "explanation": "Jókai Mór (1825-1904) a legnépszerűbb magyar regényíró, a romantikus regény műfajának mestere. Művei: A kőszívű ember fiai, Egy magyar nábob, Kárpáthy Zoltán, Az arany ember.",
+    "difficulty": "intermediate",
+    "tags": ["irodalom", "romantika", "Jókai Mór"]
+  },
+  {
+    "question_text": "Jókai Mór nevéhez melyik művek fűződnek?",
+    "choice_a": "Toldi-trilógia és A walesi bárdok",
+    "choice_b": "A kőszívű ember fiai, Egy magyar nábob, Az arany ember",
+    "choice_c": "Tót atyafiak és A jó palócok",
+    "choice_d": "Légy jó mindhalálig és Árvácska",
+    "correct_answer": "B",
+    "explanation": "Jókai Mór (1825-1904) a legnépszerűbb magyar regényíró. Regényei fordulatosak és izgalmasak. Művei: A kőszívű ember fiai, Egy magyar nábob, Kárpáthy Zoltán, Az arany ember.",
+    "difficulty": "intermediate",
+    "tags": ["irodalom", "romantika", "Jókai Mór"]
+  }
+,
+  {
+    "question_text": "Ki írta 'Az ember tragédiája' című drámát, a magyar drámairodalom egyik legsikeresebb alkotását?",
+    "choice_a": "Katona József",
+    "choice_b": "Madách Imre",
+    "choice_c": "Jókai Mór",
+    "choice_d": "Vörösmarty Mihály",
+    "correct_answer": "B",
+    "explanation": "Madách Imre (1823-1864) a magyar drámairodalom egyik legsikeresebb alkotásának, Az ember tragédiájának a szerzője.",
+    "difficulty": "intermediate",
+    "tags": ["irodalom", "romantika", "Madách Imre"]
+  },
+  {
+    "question_text": "Madách Imre nevéhez melyik mű fűződik?",
+    "choice_a": "Bánk bán",
+    "choice_b": "Az ember tragédiája",
+    "choice_c": "Csongor és Tünde",
+    "choice_d": "Szigeti veszedelem",
+    "correct_answer": "B",
+    "explanation": "Madách Imre (1823-1864) legismertebb műve Az ember tragédiája, a magyar drámairodalom egyik legsikeresebb alkotása.",
+    "difficulty": "intermediate",
+    "tags": ["irodalom", "romantika", "Madách Imre"]
+  },
+  {
+    "question_text": "Ki írta a 'Tót atyafiak' és 'A jó palócok' című műveket, amelyekben a vidéki életet és a parasztságot ábrázolta?",
+    "choice_a": "Jókai Mór",
+    "choice_b": "Móricz Zsigmond",
+    "choice_c": "Mikszáth Kálmán",
+    "choice_d": "Ady Endre",
+    "correct_answer": "C",
+    "explanation": "Mikszáth Kálmán (1847-1910) Jókai mellett a század másik nagy írója. Stílusa könnyed és szórakoztató. Híres regényei: Tót atyafiak, A jó palócok, Különös házasság.",
+    "difficulty": "intermediate",
+    "tags": ["irodalom", "19. század", "Mikszáth Kálmán"]
+  },
+  {
+    "question_text": "Mikszáth Kálmán nevéhez melyik művek fűződnek?",
+    "choice_a": "A kőszívű ember fiai és Az arany ember",
+    "choice_b": "Tót atyafiak, A jó palócok, Különös házasság",
+    "choice_c": "Légy jó mindhalálig és Árvácska",
+    "choice_d": "Új versek és Vér és arany",
+    "correct_answer": "B",
+    "explanation": "Mikszáth Kálmán (1847-1910) híres regényei: Tót atyafiak, A jó palócok, Különös házasság. Műveiben gyakran ábrázolta a vidéki életet, a parasztságot és a nemesi osztályt.",
+    "difficulty": "intermediate",
+    "tags": ["irodalom", "19. század", "Mikszáth Kálmán"]
+  },
+  {
+    "question_text": "Ki volt a 20. századi magyar költészet egyik legmeghatározóbb alakja, akinek első kötete 'Új versek' címmel jelent meg 1906-ban?",
+    "choice_a": "József Attila",
+    "choice_b": "Petőfi Sándor",
+    "choice_c": "Ady Endre",
+    "choice_d": "Móricz Zsigmond",
+    "correct_answer": "C",
+    "explanation": "Ady Endre (1877-1919) a modern magyar irodalom nyitányaként tartjuk számon első kötetét (Új versek, 1906). Híres kötetei: Vér és arany; Szeretném, ha szeretnének; A halottak élén.",
+    "difficulty": "intermediate",
+    "tags": ["irodalom", "20. század", "Ady Endre"]
+  },
+  {
+    "question_text": "Ady Endre nevéhez melyik művek fűződnek?",
+    "choice_a": "Tiszta szívvel és Külvárosi éj",
+    "choice_b": "Új versek, Vér és arany, A halottak élén",
+    "choice_c": "Légy jó mindhalálig és Barbárok",
+    "choice_d": "Sorstalanság",
+    "correct_answer": "B",
+    "explanation": "Ady Endre (1877-1919) híres verses kötetei: Új versek (1906), Vér és arany, Szeretném ha szeretnének, A halottak élén (1918, utolsó kötete). A magyar modernizmus úttörője.",
+    "difficulty": "intermediate",
+    "tags": ["irodalom", "20. század", "Ady Endre"]
+  }
+,
+  {
+    "question_text": "Ki írta a 'Légy jó mindhalálig' és az 'Árvácska' című regényeket, amelyekben a magyar falusi élet társadalmi problémáit ábrázolta?",
+    "choice_a": "Ady Endre",
+    "choice_b": "Mikszáth Kálmán",
+    "choice_c": "Móricz Zsigmond",
+    "choice_d": "Kertész Imre",
+    "correct_answer": "C",
+    "explanation": "Móricz Zsigmond (1879-1942) a 20. századi magyar irodalom kiemelkedő alakja. Szakított a romantikus idealizmussal, realistábban ábrázolta a vidéki életet. Művei: Barbárok, Légy jó mindhalálig, Árvácska.",
+    "difficulty": "intermediate",
+    "tags": ["irodalom", "20. század", "Móricz Zsigmond"]
+  },
+  {
+    "question_text": "Móricz Zsigmond nevéhez melyik művek fűződnek?",
+    "choice_a": "Új versek és Vér és arany",
+    "choice_b": "Barbárok, Légy jó mindhalálig, Árvácska",
+    "choice_c": "Tiszta szívvel és Külvárosi éj",
+    "choice_d": "Sorstalanság",
+    "correct_answer": "B",
+    "explanation": "Móricz Zsigmond (1879-1942) leghíresebb novellái és regényei: Barbárok, Légy jó mindhalálig, Árvácska. Műveiben a szegénység és a társadalmi egyenlőtlenségek a fő témák.",
+    "difficulty": "intermediate",
+    "tags": ["irodalom", "20. század", "Móricz Zsigmond"]
+  },
+  {
+    "question_text": "Ki írta a 'Tiszta szívvel' és a 'Külvárosi éj' című költeményeket, és Petőfi mellett a legismertebb magyar költő külföldön?",
+    "choice_a": "Ady Endre",
+    "choice_b": "Kölcsey Ferenc",
+    "choice_c": "József Attila",
+    "choice_d": "Móricz Zsigmond",
+    "correct_answer": "C",
+    "explanation": "József Attila (1905-1937) Petőfi mellett a legismertebb magyar költő külföldön. Életét a szeretet utáni vágy kísérte végig. Híres költeményei: Tiszta szívvel, Külvárosi éj, Kései sirató.",
+    "difficulty": "intermediate",
+    "tags": ["irodalom", "20. század", "József Attila"]
+  },
+  {
+    "question_text": "József Attila nevéhez melyik művek fűződnek?",
+    "choice_a": "Új versek és A halottak élén",
+    "choice_b": "Tiszta szívvel, Külvárosi éj, Kései sirató",
+    "choice_c": "Barbárok és Légy jó mindhalálig",
+    "choice_d": "Nemzeti dal és Szeptember végén",
+    "correct_answer": "B",
+    "explanation": "József Attila (1905-1937) híres költeményei: Tiszta szívvel, Külvárosi éj, Kései sirató. Nehéz körülmények között, szegénységben élt, apja elhagyta a családot.",
+    "difficulty": "intermediate",
+    "tags": ["irodalom", "20. század", "József Attila"]
+  },
+  {
+    "question_text": "Ki írta a 'Sorstalanság' című regényt, amelyért 2002-ben irodalmi Nobel-díjat kapott?",
+    "choice_a": "Móricz Zsigmond",
+    "choice_b": "József Attila",
+    "choice_c": "Ady Endre",
+    "choice_d": "Kertész Imre",
+    "correct_answer": "D",
+    "explanation": "Kertész Imre (1929-2016) Nobel-díjas író. Leghíresebb műve a Sorstalanság (1975), amely a holokauszt átélését dolgozza fel egy fiatalkorú zsidó fiú szemszögéből. 2002-ben elnyerte az irodalmi Nobel-díjat.",
+    "difficulty": "intermediate",
+    "tags": ["irodalom", "20. század", "Kertész Imre", "Nobel-díj"]
+  },
+  {
+    "question_text": "Kertész Imre nevéhez melyik mű és díj fűződik?",
+    "choice_a": "Légy jó mindhalálig és Kossuth-díj",
+    "choice_b": "Sorstalanság és irodalmi Nobel-díj (2002)",
+    "choice_c": "Az ember tragédiája és Baumgarten-díj",
+    "choice_d": "Tiszta szívvel és József Attila-díj",
+    "correct_answer": "B",
+    "explanation": "Kertész Imre (1929-2016) leghíresebb műve a Sorstalanság, amelyért 2002-ben irodalmi Nobel-díjat kapott. A regény a holokauszt átélését dolgozza fel.",
+    "difficulty": "intermediate",
+    "tags": ["irodalom", "20. század", "Kertész Imre", "Nobel-díj"]
+  }
+]
