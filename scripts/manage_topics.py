@@ -5,6 +5,8 @@ This script provides commands to manage learning topics in the database.
 Commands:
     list        - Show all topics with their current parameters
     sync        - Sync topics from YAML to database (add new, update existing, deactivate removed)
+    add         - Add only new topics from YAML (no updates or deactivations)
+    update      - Update only existing topics from YAML (no additions or deactivations)
     delete      - Soft delete a topic (set is_active=False)
     activate    - Reactivate a deactivated topic
     export      - Export current database topics to YAML
@@ -13,6 +15,8 @@ Commands:
 Usage:
     python scripts/manage_topics.py list
     python scripts/manage_topics.py sync [--dry-run]
+    python scripts/manage_topics.py add [--dry-run] [--name "Topic Name"]
+    python scripts/manage_topics.py update [--dry-run] [--name "Topic Name"] [--id <topic_id>]
     python scripts/manage_topics.py delete <topic_id>
     python scripts/manage_topics.py activate <topic_id>
     python scripts/manage_topics.py export [--output topics_backup.yaml]
@@ -336,6 +340,188 @@ def activate_topic(repository: Repository, topic_id: int) -> None:
     logger.info("=" * 80)
 
 
+def add_topics(
+    config_loader: ConfigLoader,
+    repository: Repository,
+    topic_name: str = None,
+    dry_run: bool = False
+) -> None:
+    """
+    Add only new topics from YAML to database.
+
+    Args:
+        config_loader: Configuration loader instance
+        repository: Database repository instance
+        topic_name: Optional specific topic name to add
+        dry_run: If True, only show what would be done without making changes
+    """
+    logger.info("=" * 80)
+    logger.info("ADDING NEW TOPICS FROM YAML TO DATABASE")
+    if dry_run:
+        logger.info("DRY RUN MODE - No changes will be made")
+    logger.info("=" * 80)
+
+    yaml_topics = get_yaml_topics(config_loader)
+    db_topics = repository.get_all_topics(active_only=False)
+
+    to_add, _, _ = compare_topics(yaml_topics, db_topics)
+
+    # Filter by specific topic name if provided
+    if topic_name:
+        if topic_name not in to_add:
+            logger.error(f"\nTopic '{topic_name}' not found in list of topics to add")
+            logger.info(f"\nAvailable topics to add: {', '.join(to_add) if to_add else 'None'}")
+            return
+        to_add = [topic_name]
+        logger.info(f"\nFiltering to specific topic: {topic_name}")
+
+    if not to_add:
+        logger.info("\n✓ No new topics to add - all YAML topics already exist in database")
+        logger.info("=" * 80)
+        return
+
+    changes_made = 0
+
+    logger.info(f"\nAdding {len(to_add)} new topic(s):")
+    for name in to_add:
+        # Find the topic in YAML
+        yaml_topic = None
+        yaml_topic_id = None
+        for topic_id, topic in yaml_topics.items():
+            if topic.name == name:
+                yaml_topic = topic
+                yaml_topic_id = topic_id
+                break
+
+        if yaml_topic:
+            logger.info(f"  + {name}")
+            if not dry_run:
+                # Convert to dict and ensure 'id' field matches YAML key
+                config = vars(yaml_topic)
+                config['id'] = yaml_topic_id
+
+                repository.create_topic(
+                    name=yaml_topic.name,
+                    type=yaml_topic.type,
+                    config=config,
+                    is_active=True
+                )
+                changes_made += 1
+
+    logger.info("\n" + "=" * 80)
+    if dry_run:
+        logger.info(f"DRY RUN complete - {len(to_add)} topic(s) would be added")
+        logger.info("Run without --dry-run to apply changes")
+    else:
+        logger.info(f"Add complete - {changes_made} topic(s) added")
+    logger.info("=" * 80)
+
+
+def update_topics(
+    config_loader: ConfigLoader,
+    repository: Repository,
+    topic_name: str = None,
+    topic_id: int = None,
+    dry_run: bool = False
+) -> None:
+    """
+    Update only existing topics from YAML.
+
+    Args:
+        config_loader: Configuration loader instance
+        repository: Database repository instance
+        topic_name: Optional specific topic name to update
+        topic_id: Optional specific topic ID to update
+        dry_run: If True, only show what would be done without making changes
+    """
+    logger.info("=" * 80)
+    logger.info("UPDATING EXISTING TOPICS FROM YAML")
+    if dry_run:
+        logger.info("DRY RUN MODE - No changes will be made")
+    logger.info("=" * 80)
+
+    yaml_topics = get_yaml_topics(config_loader)
+    db_topics = repository.get_all_topics(active_only=False)
+    db_topic_map = {topic.name: topic for topic in db_topics}
+    db_topic_id_map = {topic.id: topic for topic in db_topics}
+
+    _, to_update, _ = compare_topics(yaml_topics, db_topics)
+
+    # Filter by specific topic name or ID if provided
+    if topic_name:
+        if topic_name not in to_update:
+            logger.error(f"\nTopic '{topic_name}' not found in list of topics to update")
+            logger.info(f"\nAvailable topics to update: {', '.join(to_update) if to_update else 'None'}")
+            return
+        to_update = [topic_name]
+        logger.info(f"\nFiltering to specific topic: {topic_name}")
+    elif topic_id:
+        if topic_id not in db_topic_id_map:
+            logger.error(f"\nTopic ID {topic_id} not found in database")
+            return
+        db_topic = db_topic_id_map[topic_id]
+        if db_topic.name not in to_update:
+            logger.error(f"\nTopic ID {topic_id} ('{db_topic.name}') is not in YAML configuration")
+            logger.info(f"\nAvailable topics to update: {', '.join(to_update) if to_update else 'None'}")
+            return
+        to_update = [db_topic.name]
+        logger.info(f"\nFiltering to specific topic ID {topic_id}: {db_topic.name}")
+
+    if not to_update:
+        logger.info("\n✓ No topics to update - no matching topics found in both YAML and database")
+        logger.info("=" * 80)
+        return
+
+    changes_made = 0
+
+    logger.info(f"\nUpdating {len(to_update)} existing topic(s):")
+    for name in to_update:
+        # Find the topic in YAML
+        yaml_topic = None
+        yaml_topic_id = None
+        for topic_id_key, topic in yaml_topics.items():
+            if topic.name == name:
+                yaml_topic = topic
+                yaml_topic_id = topic_id_key
+                break
+
+        if yaml_topic:
+            db_topic = db_topic_map[name]
+            logger.info(f"  ↻ {name} (ID: {db_topic.id})")
+
+            # Show what's changing
+            old_config = db_topic.config
+            new_config = vars(yaml_topic)
+            # Ensure 'id' field matches YAML key
+            new_config['id'] = yaml_topic_id
+
+            changed_fields = []
+            for key in new_config:
+                if key not in old_config or old_config[key] != new_config[key]:
+                    changed_fields.append(key)
+
+            if changed_fields:
+                logger.info(f"    Changed fields: {', '.join(changed_fields)}")
+            else:
+                logger.info(f"    No changes detected")
+
+            if not dry_run:
+                repository.update_topic(
+                    topic_id=db_topic.id,
+                    config=new_config,
+                    is_active=db_topic.is_active  # Preserve current active status
+                )
+                changes_made += 1
+
+    logger.info("\n" + "=" * 80)
+    if dry_run:
+        logger.info(f"DRY RUN complete - {len(to_update)} topic(s) would be updated")
+        logger.info("Run without --dry-run to apply changes")
+    else:
+        logger.info(f"Update complete - {changes_made} topic(s) updated")
+    logger.info("=" * 80)
+
+
 def export_topics(repository: Repository, output_file: str = None) -> None:
     """Export current database topics to YAML format."""
     logger.info("=" * 80)
@@ -402,26 +588,48 @@ def main():
         epilog="""
 Commands:
   list                    List all topics with their current parameters
-  sync                    Sync topics from YAML to database
+  sync                    Sync topics from YAML to database (add + update + deactivate)
+  add                     Add only new topics from YAML (no updates or deactivations)
+  update                  Update only existing topics from YAML (no additions or deactivations)
   delete <topic_id>       Deactivate a topic (soft delete)
   activate <topic_id>     Reactivate a deactivated topic
   export                  Export current database topics to YAML
   diff                    Show differences between YAML and database
 
 Examples:
+  # List all topics
   python scripts/manage_topics.py list
+  
+  # Show what would change
+  python scripts/manage_topics.py diff
+  
+  # Full sync (add + update + deactivate)
   python scripts/manage_topics.py sync --dry-run
   python scripts/manage_topics.py sync
+  
+  # Add only new topics
+  python scripts/manage_topics.py add --dry-run
+  python scripts/manage_topics.py add
+  python scripts/manage_topics.py add --name "Alkotmányos alapismeretek - Tudomány"
+  
+  # Update only existing topics
+  python scripts/manage_topics.py update --dry-run
+  python scripts/manage_topics.py update
+  python scripts/manage_topics.py update --name "Hungarian Vocabulary - Everyday Life"
+  python scripts/manage_topics.py update --id 1
+  
+  # Deactivate/activate topics
   python scripts/manage_topics.py delete 3
   python scripts/manage_topics.py activate 3
+  
+  # Export topics
   python scripts/manage_topics.py export --output backup.yaml
-  python scripts/manage_topics.py diff
         """
     )
 
     parser.add_argument(
         'command',
-        choices=['list', 'sync', 'delete', 'activate', 'export', 'diff'],
+        choices=['list', 'sync', 'add', 'update', 'delete', 'activate', 'export', 'diff'],
         help='Command to execute'
     )
 
@@ -435,13 +643,26 @@ Examples:
     parser.add_argument(
         '--dry-run',
         action='store_true',
-        help='Show what would be done without making changes (sync only)'
+        help='Show what would be done without making changes (sync/add/update only)'
     )
 
     parser.add_argument(
         '--output',
         type=str,
         help='Output file path (export only)'
+    )
+
+    parser.add_argument(
+        '--name',
+        type=str,
+        help='Specific topic name to add or update (add/update only)'
+    )
+
+    parser.add_argument(
+        '--id',
+        type=int,
+        dest='filter_id',
+        help='Specific topic ID to update (update only)'
     )
 
     args = parser.parse_args()
@@ -452,13 +673,21 @@ Examples:
         parser.print_help()
         sys.exit(1)
 
+    if args.command == 'add' and args.filter_id:
+        logger.error("--id argument is not supported for 'add' command (use --name instead)")
+        sys.exit(1)
+
+    if args.command == 'update' and args.name and args.filter_id:
+        logger.error("Cannot use both --name and --id arguments together")
+        sys.exit(1)
+
     # Initialize database
     db_url = os.getenv('DATABASE_URL', 'sqlite:///./learning_bot.db')
     repository = Repository(db_url)
 
     # Initialize config loader for commands that need it
     config_loader = None
-    if args.command in ['sync', 'diff']:
+    if args.command in ['sync', 'add', 'update', 'diff']:
         config_dir = os.getenv('CONFIG_DIR', 'config')
         config_loader = ConfigLoader(config_dir)
 
@@ -469,6 +698,12 @@ Examples:
 
         elif args.command == 'sync':
             sync_topics(config_loader, repository, dry_run=args.dry_run)
+
+        elif args.command == 'add':
+            add_topics(config_loader, repository, topic_name=args.name, dry_run=args.dry_run)
+
+        elif args.command == 'update':
+            update_topics(config_loader, repository, topic_name=args.name, topic_id=args.filter_id, dry_run=args.dry_run)
 
         elif args.command == 'delete':
             delete_topic(repository, args.topic_id)
