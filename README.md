@@ -447,7 +447,15 @@ After initial setup, you can manage topics using CLI tools. Topics are defined i
 
 **View all topics:**
 ```bash
+# Detailed list with configuration
 python scripts/manage_topics.py list
+
+# Compact list (ID + name + status)
+python scripts/manage_topics.py show
+
+# Show specific topic details
+python scripts/manage_topics.py show --id 3
+python scripts/manage_topics.py show --name "Hungarian Vocabulary - Everyday Life"
 ```
 
 **Sync YAML changes to database:**
@@ -455,11 +463,36 @@ python scripts/manage_topics.py list
 # Preview changes (dry-run)
 python scripts/manage_topics.py sync --dry-run
 
-# Apply changes
+# Apply changes (add + update + deactivate)
 python scripts/manage_topics.py sync
 
 # Or use convenience script
 python scripts/sync_topics.py
+```
+
+**Add only new topics (without updating existing):**
+```bash
+# Preview what would be added
+python scripts/manage_topics.py add --dry-run
+
+# Add all new topics
+python scripts/manage_topics.py add
+
+# Add specific topic by name
+python scripts/manage_topics.py add --name "New Topic Name"
+```
+
+**Update only existing topics (without adding new):**
+```bash
+# Preview what would be updated
+python scripts/manage_topics.py update --dry-run
+
+# Update all existing topics
+python scripts/manage_topics.py update
+
+# Update specific topic by ID or name
+python scripts/manage_topics.py update --id 1
+python scripts/manage_topics.py update --name "Hungarian Vocabulary - Everyday Life"
 ```
 
 **Show differences between YAML and database:**
@@ -469,11 +502,16 @@ python scripts/manage_topics.py diff
 
 **Deactivate/Activate topics:**
 ```bash
-# Soft delete (set is_active=False)
-python scripts/manage_topics.py delete <topic_id>
+# Soft delete by ID or name (set is_active=False)
+python scripts/manage_topics.py delete --id 3
+python scripts/manage_topics.py delete --name "Old Topic"
 
-# Reactivate
-python scripts/manage_topics.py activate <topic_id>
+# Preview before deactivating
+python scripts/manage_topics.py delete --id 3 --dry-run
+
+# Reactivate by ID or name
+python scripts/manage_topics.py activate --id 3
+python scripts/manage_topics.py activate --name "Old Topic"
 ```
 
 **Export database to YAML:**
@@ -492,19 +530,37 @@ python scripts/export_topics.py topics_backup.yaml
 
 **Adding new topics:**
 1. Add topic definition to `config/topics.yaml`
-2. Run `python scripts/sync_topics.py --dry-run` to preview
-3. Run `python scripts/sync_topics.py` to apply
-4. Generate questions: `python scripts/generate_questions.py --count 10`
+2. Run `python scripts/manage_topics.py add --dry-run` to preview
+3. Run `python scripts/manage_topics.py add` to add only new topics
+4. Generate questions: `python scripts/generate_questions.py --topic <id> --count 10`
+
+Or add a specific topic by name:
+```bash
+python scripts/manage_topics.py add --name "My New Topic"
+```
 
 **Updating topic parameters:**
 1. Edit topic in `config/topics.yaml` (e.g., change difficulty, questions_per_batch)
-2. Run `python scripts/sync_topics.py` to update database
-3. Changes apply immediately to new quiz sessions
+2. Run `python scripts/manage_topics.py update --dry-run` to preview
+3. Run `python scripts/manage_topics.py update` to apply changes
+4. Changes apply immediately to new quiz sessions
+
+Or update a specific topic:
+```bash
+python scripts/manage_topics.py update --id 1
+python scripts/manage_topics.py update --name "Topic Name"
+```
 
 **Removing topics:**
 1. Remove topic from `config/topics.yaml`
-2. Run `python scripts/sync_topics.py`
+2. Run `python scripts/manage_topics.py sync`
 3. Topic is soft-deleted (set to inactive) - questions preserved
+
+Or manually deactivate without removing from YAML:
+```bash
+python scripts/manage_topics.py delete --id 3
+python scripts/manage_topics.py delete --name "Old Topic"
+```
 
 **For detailed documentation**, see [scripts/README.md - Topic Management](scripts/README.md#topic-management).
 
@@ -669,9 +725,20 @@ bash scripts/setup.sh                      # Automated setup (Linux/Mac)
 
 # Topic management
 python scripts/manage_topics.py list       # List all topics with details
-python scripts/sync_topics.py              # Sync YAML changes to database
+python scripts/manage_topics.py show       # Compact list (ID + name + status)
+python scripts/manage_topics.py show --id 3  # Show specific topic details
 python scripts/manage_topics.py diff       # Show YAML vs database differences
-python scripts/export_topics.py            # Export database to YAML
+python scripts/manage_topics.py add        # Add only new topics from YAML
+python scripts/manage_topics.py add --name "Topic Name"  # Add specific new topic
+python scripts/manage_topics.py update     # Update only existing topics from YAML
+python scripts/manage_topics.py update --id 1  # Update specific topic
+python scripts/manage_topics.py sync       # Full sync (add + update + deactivate)
+python scripts/manage_topics.py delete --id 3  # Deactivate topic by ID
+python scripts/manage_topics.py delete --name "Topic"  # Deactivate by name
+python scripts/manage_topics.py activate --id 3  # Reactivate topic
+python scripts/manage_topics.py export     # Export database to YAML
+python scripts/sync_topics.py              # Convenience wrapper for sync
+python scripts/export_topics.py            # Convenience wrapper for export
 
 # Question generation (requires API key)
 python scripts/generate_questions.py --count 10     # Generate 10 per topic
@@ -760,9 +827,17 @@ learn-telegram-bot/
 │   ├── com.user.telegram-learning-bot.plist  # launchd (macOS)
 │   └── README.md       # Deployment guide
 ├── scripts/            # Utility scripts
-│   ├── setup.sh        # Automated setup
+│   ├── setup.sh        # Automated setup (Linux/Mac)
 │   ├── seed_topics.py  # Database seeding
-│   └── diagnose_database.py  # Health check
+│   ├── manage_topics.py  # Topic management CLI
+│   ├── sync_topics.py  # Convenience wrapper for topic sync
+│   ├── export_topics.py  # Convenience wrapper for topic export
+│   ├── generate_questions.py  # Manual question generation
+│   ├── manage_questions.py  # Question management CLI
+│   ├── diagnose_database.py  # Health check
+│   ├── validate_examples.py  # Example file validation
+│   ├── export_best_questions.py  # Export top-rated questions
+│   └── run_tests.py    # Test runner
 ├── Dockerfile          # Docker container config
 ├── docker-compose.yml  # Docker orchestration
 └── docs/               # Documentation
