@@ -3,7 +3,8 @@
 This script provides commands to manage learning topics in the database.
 
 Commands:
-    list        - Show all topics with their current parameters
+    list        - Show all topics with detailed configuration
+    show        - Show compact list of topics or specific topic details
     sync        - Sync topics from YAML to database (add new, update existing, deactivate removed)
     add         - Add only new topics from YAML (no updates or deactivations)
     update      - Update only existing topics from YAML (no additions or deactivations)
@@ -14,11 +15,12 @@ Commands:
 
 Usage:
     python scripts/manage_topics.py list
+    python scripts/manage_topics.py show [--id <topic_id>] [--name "Topic Name"]
     python scripts/manage_topics.py sync [--dry-run]
     python scripts/manage_topics.py add [--dry-run] [--name "Topic Name"]
     python scripts/manage_topics.py update [--dry-run] [--name "Topic Name"] [--id <topic_id>]
-    python scripts/manage_topics.py delete <topic_id>
-    python scripts/manage_topics.py activate <topic_id>
+    python scripts/manage_topics.py delete [--dry-run] [--id <topic_id>] [--name "Topic Name"]
+    python scripts/manage_topics.py activate [--dry-run] [--id <topic_id>] [--name "Topic Name"]
     python scripts/manage_topics.py export [--output topics_backup.yaml]
     python scripts/manage_topics.py diff
 """
@@ -47,10 +49,84 @@ setup_logger(log_level='INFO')
 logger = get_logger(__name__)
 
 
-def list_topics(repository: Repository) -> None:
-    """List all topics with their current parameters."""
+def show_topics(repository: Repository, topic_id: int = None, topic_name: str = None) -> None:
+    """Show compact list of topics or specific topic details.
+    
+    Args:
+        repository: Database repository instance
+        topic_id: Optional specific topic ID to show details
+        topic_name: Optional specific topic name to show details
+    """
+    topics = repository.get_all_topics(active_only=False)
+
+    if not topics:
+        logger.info("No topics found in database.")
+        return
+
+    # Show specific topic details
+    if topic_id or topic_name:
+        topic = None
+        if topic_id:
+            topic = repository.get_topic(topic_id)
+            if not topic:
+                logger.error(f"Topic ID {topic_id} not found!")
+                return
+        elif topic_name:
+            for t in topics:
+                if t.name == topic_name:
+                    topic = t
+                    break
+            if not topic:
+                logger.error(f"Topic '{topic_name}' not found!")
+                logger.info(f"\nAvailable topics: {', '.join(t.name for t in topics)}")
+                return
+
+        # Show detailed info for specific topic
+        logger.info("=" * 80)
+        logger.info(f"TOPIC DETAILS: {topic.name}")
+        logger.info("=" * 80)
+        
+        status = "ACTIVE" if topic.is_active else "INACTIVE"
+        logger.info(f"\nTopic ID: {topic.id}")
+        logger.info(f"Name: {topic.name}")
+        logger.info(f"Type: {topic.type}")
+        logger.info(f"Status: {status}")
+        logger.info(f"Created: {topic.created_at}")
+
+        # Show config
+        config = topic.config
+        if config:
+            logger.info(f"\nConfiguration:")
+            for key, value in sorted(config.items()):
+                logger.info(f"  {key}: {value}")
+
+        # Show question count
+        questions = repository.get_questions_for_topic(topic.id)
+        logger.info(f"\nQuestions: {len(questions)}")
+        logger.info("=" * 80)
+        return
+
+    # Show compact list of all topics
     logger.info("=" * 80)
-    logger.info("ALL TOPICS IN DATABASE")
+    logger.info("ALL TOPICS (ID + NAME)")
+    logger.info("=" * 80)
+    logger.info(f"\n{'ID':<6} {'Status':<10} {'Name'}")
+    logger.info("-" * 80)
+
+    for topic in topics:
+        status = "ACTIVE" if topic.is_active else "INACTIVE"
+        logger.info(f"{topic.id:<6} {status:<10} {topic.name}")
+
+    logger.info("\n" + "=" * 80)
+    logger.info(f"Total: {len(topics)} topics ({sum(1 for t in topics if t.is_active)} active, {sum(1 for t in topics if not t.is_active)} inactive)")
+    logger.info("=" * 80)
+    logger.info("\nTip: Use 'show --id <id>' or 'show --name \"Topic Name\"' for detailed view")
+
+
+def list_topics(repository: Repository) -> None:
+    """List all topics with detailed configuration."""
+    logger.info("=" * 80)
+    logger.info("ALL TOPICS IN DATABASE (DETAILED)")
     logger.info("=" * 80)
 
     topics = repository.get_all_topics(active_only=False)
@@ -266,77 +342,128 @@ def sync_topics(
     logger.info("=" * 80)
 
 
-def delete_topic(repository: Repository, topic_id: int) -> None:
-    """Soft delete a topic (set is_active=False)."""
+def delete_topic(repository: Repository, topic_id: int = None, topic_name: str = None, dry_run: bool = False) -> None:
+    """Soft delete a topic (set is_active=False).
+    
+    Args:
+        repository: Database repository instance
+        topic_id: Optional topic ID to delete
+        topic_name: Optional topic name to delete
+        dry_run: If True, only show what would be done without making changes
+    """
     logger.info("=" * 80)
-    logger.info(f"DEACTIVATING TOPIC ID: {topic_id}")
+    logger.info("DEACTIVATING TOPIC")
+    if dry_run:
+        logger.info("DRY RUN MODE - No changes will be made")
     logger.info("=" * 80)
 
-    topic = repository.get_topic(topic_id)
-
-    if not topic:
-        logger.error(f"Topic ID {topic_id} not found!")
-        return
+    # Find topic
+    topic = None
+    if topic_id:
+        topic = repository.get_topic(topic_id)
+        if not topic:
+            logger.error(f"Topic ID {topic_id} not found!")
+            return
+    elif topic_name:
+        topics = repository.get_all_topics(active_only=False)
+        for t in topics:
+            if t.name == topic_name:
+                topic = t
+                break
+        if not topic:
+            logger.error(f"Topic '{topic_name}' not found!")
+            logger.info(f"\nAvailable topics: {', '.join(t.name for t in topics)}")
+            return
 
     if not topic.is_active:
-        logger.info(f"Topic '{topic.name}' is already inactive")
+        logger.info(f"\nTopic '{topic.name}' (ID: {topic.id}) is already inactive")
+        logger.info("=" * 80)
         return
 
     # Show topic info
     logger.info(f"\nTopic to deactivate:")
+    logger.info(f"  ID: {topic.id}")
     logger.info(f"  Name: {topic.name}")
     logger.info(f"  Type: {topic.type}")
 
-    questions = repository.get_questions_for_topic(topic_id)
+    questions = repository.get_questions_for_topic(topic.id)
     logger.info(f"  Questions: {len(questions)}")
 
-    # Confirm
     logger.info(f"\nNote: This will set is_active=False. The topic and its questions will be preserved.")
-    logger.info(f"      You can reactivate it later with: python scripts/manage_topics.py activate {topic_id}")
+    logger.info(f"      You can reactivate it later with: python scripts/manage_topics.py activate --id {topic.id}")
 
     # Deactivate
-    repository.update_topic(
-        topic_id=topic_id,
-        config=topic.config,
-        is_active=False
-    )
-
-    logger.info(f"\n✓ Topic '{topic.name}' has been deactivated")
+    if not dry_run:
+        repository.update_topic(
+            topic_id=topic.id,
+            config=topic.config,
+            is_active=False
+        )
+        logger.info(f"\n✓ Topic '{topic.name}' has been deactivated")
+    else:
+        logger.info(f"\n✓ DRY RUN: Would deactivate topic '{topic.name}'")
+    
     logger.info("=" * 80)
 
 
-def activate_topic(repository: Repository, topic_id: int) -> None:
-    """Reactivate a deactivated topic."""
+def activate_topic(repository: Repository, topic_id: int = None, topic_name: str = None, dry_run: bool = False) -> None:
+    """Reactivate a deactivated topic.
+    
+    Args:
+        repository: Database repository instance
+        topic_id: Optional topic ID to activate
+        topic_name: Optional topic name to activate
+        dry_run: If True, only show what would be done without making changes
+    """
     logger.info("=" * 80)
-    logger.info(f"ACTIVATING TOPIC ID: {topic_id}")
+    logger.info("ACTIVATING TOPIC")
+    if dry_run:
+        logger.info("DRY RUN MODE - No changes will be made")
     logger.info("=" * 80)
 
-    topic = repository.get_topic(topic_id)
-
-    if not topic:
-        logger.error(f"Topic ID {topic_id} not found!")
-        return
+    # Find topic
+    topic = None
+    if topic_id:
+        topic = repository.get_topic(topic_id)
+        if not topic:
+            logger.error(f"Topic ID {topic_id} not found!")
+            return
+    elif topic_name:
+        topics = repository.get_all_topics(active_only=False)
+        for t in topics:
+            if t.name == topic_name:
+                topic = t
+                break
+        if not topic:
+            logger.error(f"Topic '{topic_name}' not found!")
+            logger.info(f"\nAvailable topics: {', '.join(t.name for t in topics)}")
+            return
 
     if topic.is_active:
-        logger.info(f"Topic '{topic.name}' is already active")
+        logger.info(f"\nTopic '{topic.name}' (ID: {topic.id}) is already active")
+        logger.info("=" * 80)
         return
 
     # Show topic info
     logger.info(f"\nTopic to activate:")
+    logger.info(f"  ID: {topic.id}")
     logger.info(f"  Name: {topic.name}")
     logger.info(f"  Type: {topic.type}")
 
-    questions = repository.get_questions_for_topic(topic_id)
+    questions = repository.get_questions_for_topic(topic.id)
     logger.info(f"  Questions: {len(questions)}")
 
     # Activate
-    repository.update_topic(
-        topic_id=topic_id,
-        config=topic.config,
-        is_active=True
-    )
-
-    logger.info(f"\n✓ Topic '{topic.name}' has been activated")
+    if not dry_run:
+        repository.update_topic(
+            topic_id=topic.id,
+            config=topic.config,
+            is_active=True
+        )
+        logger.info(f"\n✓ Topic '{topic.name}' has been activated")
+    else:
+        logger.info(f"\n✓ DRY RUN: Would activate topic '{topic.name}'")
+    
     logger.info("=" * 80)
 
 
@@ -587,18 +714,22 @@ def main():
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Commands:
-  list                    List all topics with their current parameters
+  list                    List all topics with detailed configuration
+  show                    Show compact list of topics or specific topic details
   sync                    Sync topics from YAML to database (add + update + deactivate)
   add                     Add only new topics from YAML (no updates or deactivations)
   update                  Update only existing topics from YAML (no additions or deactivations)
-  delete <topic_id>       Deactivate a topic (soft delete)
-  activate <topic_id>     Reactivate a deactivated topic
+  delete                  Deactivate a topic (soft delete)
+  activate                Reactivate a deactivated topic
   export                  Export current database topics to YAML
   diff                    Show differences between YAML and database
 
 Examples:
-  # List all topics
+  # List and show topics
   python scripts/manage_topics.py list
+  python scripts/manage_topics.py show
+  python scripts/manage_topics.py show --id 3
+  python scripts/manage_topics.py show --name "Hungarian Vocabulary"
   
   # Show what would change
   python scripts/manage_topics.py diff
@@ -619,8 +750,11 @@ Examples:
   python scripts/manage_topics.py update --id 1
   
   # Deactivate/activate topics
-  python scripts/manage_topics.py delete 3
-  python scripts/manage_topics.py activate 3
+  python scripts/manage_topics.py delete --id 3 --dry-run
+  python scripts/manage_topics.py delete --id 3
+  python scripts/manage_topics.py delete --name "Old Topic"
+  python scripts/manage_topics.py activate --id 3 --dry-run
+  python scripts/manage_topics.py activate --name "Old Topic"
   
   # Export topics
   python scripts/manage_topics.py export --output backup.yaml
@@ -629,21 +763,27 @@ Examples:
 
     parser.add_argument(
         'command',
-        choices=['list', 'sync', 'add', 'update', 'delete', 'activate', 'export', 'diff'],
+        choices=['list', 'show', 'sync', 'add', 'update', 'delete', 'activate', 'export', 'diff'],
         help='Command to execute'
     )
 
     parser.add_argument(
-        'topic_id',
+        '--id',
         type=int,
-        nargs='?',
-        help='Topic ID (required for delete/activate commands)'
+        dest='topic_id',
+        help='Topic ID (for show/update/delete/activate commands)'
+    )
+
+    parser.add_argument(
+        '--name',
+        type=str,
+        help='Topic name (for show/add/update/delete/activate commands)'
     )
 
     parser.add_argument(
         '--dry-run',
         action='store_true',
-        help='Show what would be done without making changes (sync/add/update only)'
+        help='Show what would be done without making changes'
     )
 
     parser.add_argument(
@@ -652,32 +792,19 @@ Examples:
         help='Output file path (export only)'
     )
 
-    parser.add_argument(
-        '--name',
-        type=str,
-        help='Specific topic name to add or update (add/update only)'
-    )
-
-    parser.add_argument(
-        '--id',
-        type=int,
-        dest='filter_id',
-        help='Specific topic ID to update (update only)'
-    )
-
     args = parser.parse_args()
 
     # Validate arguments
-    if args.command in ['delete', 'activate'] and not args.topic_id:
-        logger.error(f"Topic ID is required for '{args.command}' command")
+    if args.command in ['delete', 'activate'] and not args.topic_id and not args.name:
+        logger.error(f"Either --id or --name is required for '{args.command}' command")
         parser.print_help()
         sys.exit(1)
 
-    if args.command == 'add' and args.filter_id:
+    if args.command == 'add' and args.topic_id:
         logger.error("--id argument is not supported for 'add' command (use --name instead)")
         sys.exit(1)
 
-    if args.command == 'update' and args.name and args.filter_id:
+    if args.command == 'update' and args.name and args.topic_id:
         logger.error("Cannot use both --name and --id arguments together")
         sys.exit(1)
 
@@ -696,6 +823,9 @@ Examples:
         if args.command == 'list':
             list_topics(repository)
 
+        elif args.command == 'show':
+            show_topics(repository, topic_id=args.topic_id, topic_name=args.name)
+
         elif args.command == 'sync':
             sync_topics(config_loader, repository, dry_run=args.dry_run)
 
@@ -703,13 +833,13 @@ Examples:
             add_topics(config_loader, repository, topic_name=args.name, dry_run=args.dry_run)
 
         elif args.command == 'update':
-            update_topics(config_loader, repository, topic_name=args.name, topic_id=args.filter_id, dry_run=args.dry_run)
+            update_topics(config_loader, repository, topic_name=args.name, topic_id=args.topic_id, dry_run=args.dry_run)
 
         elif args.command == 'delete':
-            delete_topic(repository, args.topic_id)
+            delete_topic(repository, topic_id=args.topic_id, topic_name=args.name, dry_run=args.dry_run)
 
         elif args.command == 'activate':
-            activate_topic(repository, args.topic_id)
+            activate_topic(repository, topic_id=args.topic_id, topic_name=args.name, dry_run=args.dry_run)
 
         elif args.command == 'export':
             export_topics(repository, output_file=args.output)

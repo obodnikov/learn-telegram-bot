@@ -528,7 +528,7 @@ DATABASE DIAGNOSTIC TOOL
 
 **Commands**:
 
-### list - Show all topics
+### list - Show all topics with detailed configuration
 ```bash
 python scripts/manage_topics.py list
 ```
@@ -536,7 +536,7 @@ python scripts/manage_topics.py list
 **Output**:
 ```
 ================================================================================
-ALL TOPICS IN DATABASE
+ALL TOPICS IN DATABASE (DETAILED)
 ================================================================================
 
 Topic ID: 1
@@ -567,6 +567,68 @@ Active: 1
 Inactive: 1
 ================================================================================
 ```
+
+### show - Show compact list or specific topic details
+```bash
+# Show compact list of all topics (ID + name)
+python scripts/manage_topics.py show
+
+# Show specific topic details by ID
+python scripts/manage_topics.py show --id 3
+
+# Show specific topic details by name
+python scripts/manage_topics.py show --name "Hungarian Vocabulary - Everyday Life"
+```
+
+**Output (compact list)**:
+```
+================================================================================
+ALL TOPICS (ID + NAME)
+================================================================================
+
+ID     Status     Name
+--------------------------------------------------------------------------------
+1      ACTIVE     Hungarian Vocabulary - Everyday Life
+2      ACTIVE     Hungarian Vocabulary - Advanced
+3      INACTIVE   Hungarian Literature and Culture
+4      ACTIVE     Hungarian Vocabulary - Intermediate
+
+================================================================================
+Total: 4 topics (3 active, 1 inactive)
+================================================================================
+
+Tip: Use 'show --id <id>' or 'show --name "Topic Name"' for detailed view
+```
+
+**Output (specific topic)**:
+```
+================================================================================
+TOPIC DETAILS: Hungarian Vocabulary - Everyday Life
+================================================================================
+
+Topic ID: 1
+Name: Hungarian Vocabulary - Everyday Life
+Type: language
+Status: ACTIVE
+Created: 2025-01-15 10:30:00
+
+Configuration:
+  difficulty: intermediate
+  id: hungarian_vocabulary_everyday
+  name: Hungarian Vocabulary - Everyday Life
+  native_language: Russian
+  questions_per_batch: 10
+  target_language: Hungarian
+  type: language
+
+Questions: 15
+================================================================================
+```
+
+**Use cases**:
+- Quick reference to find topic IDs and names
+- Check topic status before operations
+- View detailed configuration of specific topics
 
 ### sync - Sync topics from YAML to database
 ```bash
@@ -709,27 +771,33 @@ Update complete - 4 topic(s) updated
 
 ### delete - Deactivate a topic (soft delete)
 ```bash
-python scripts/manage_topics.py delete <topic_id>
-```
+# Deactivate by ID with preview
+python scripts/manage_topics.py delete --id 3 --dry-run
 
-**Example**:
-```bash
-python scripts/manage_topics.py delete 2
+# Deactivate by ID
+python scripts/manage_topics.py delete --id 3
+
+# Deactivate by name
+python scripts/manage_topics.py delete --name "Old Topic"
+
+# Deactivate by name with preview
+python scripts/manage_topics.py delete --name "Old Topic" --dry-run
 ```
 
 **Output**:
 ```
 ================================================================================
-DEACTIVATING TOPIC ID: 2
+DEACTIVATING TOPIC
 ================================================================================
 
 Topic to deactivate:
+  ID: 2
   Name: Hungarian Literature and Culture
   Type: language
   Questions: 8
 
 Note: This will set is_active=False. The topic and its questions will be preserved.
-      You can reactivate it later with: python scripts/manage_topics.py activate 2
+      You can reactivate it later with: python scripts/manage_topics.py activate --id 2
 
 ✓ Topic 'Hungarian Literature and Culture' has been deactivated
 ================================================================================
@@ -743,21 +811,27 @@ Note: This will set is_active=False. The topic and its questions will be preserv
 
 ### activate - Reactivate a deactivated topic
 ```bash
-python scripts/manage_topics.py activate <topic_id>
-```
+# Activate by ID with preview
+python scripts/manage_topics.py activate --id 2 --dry-run
 
-**Example**:
-```bash
-python scripts/manage_topics.py activate 2
+# Activate by ID
+python scripts/manage_topics.py activate --id 2
+
+# Activate by name
+python scripts/manage_topics.py activate --name "Hungarian Literature and Culture"
+
+# Activate by name with preview
+python scripts/manage_topics.py activate --name "Hungarian Literature and Culture" --dry-run
 ```
 
 **Output**:
 ```
 ================================================================================
-ACTIVATING TOPIC ID: 2
+ACTIVATING TOPIC
 ================================================================================
 
 Topic to activate:
+  ID: 2
   Name: Hungarian Literature and Culture
   Type: language
   Questions: 8
@@ -933,10 +1007,14 @@ python scripts/manage_topics.py sync
 ```bash
 # Option 1: Remove from YAML and sync (recommended)
 vim config/topics.yaml  # Remove topic entry
-python scripts/sync_topics.py  # Topic will be deactivated
+python scripts/manage_topics.py sync  # Topic will be deactivated
 
-# Option 2: Manually deactivate
-python scripts/manage_topics.py delete <topic_id>
+# Option 2: Manually deactivate by ID
+python scripts/manage_topics.py delete --id 3 --dry-run
+python scripts/manage_topics.py delete --id 3
+
+# Option 3: Manually deactivate by name
+python scripts/manage_topics.py delete --name "Old Topic"
 ```
 
 ### Backup and Restore
