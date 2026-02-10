@@ -1,0 +1,201 @@
+[
+  {
+    "question_text": "Ki tervezte a Magyar Nemzeti Múzeumot, Magyarország kiemelkedő klasszicista épületét?",
+    "choice_a": "Lechner Ödön",
+    "choice_b": "Pollack Mihály",
+    "choice_c": "Kós Károly",
+    "choice_d": "Feszty Árpád",
+    "correct_answer": "B",
+    "explanation": "Pollack Mihály tervezte a Magyar Nemzeti Múzeumot, amely Magyarország kiemelkedő klasszicista épülete.",
+    "difficulty": "intermediate",
+    "tags": ["művészet", "építészet", "klasszicizmus", "Pollack Mihály"]
+  },
+  {
+    "question_text": "Pollack Mihály nevéhez melyik épület fűződik?",
+    "choice_a": "Iparművészeti Múzeum",
+    "choice_b": "Magyar Nemzeti Múzeum",
+    "choice_c": "Fővárosi Állat- és Növénykert",
+    "choice_d": "Esterházy-kastély",
+    "correct_answer": "B",
+    "explanation": "Pollack Mihály tervezte a Magyar Nemzeti Múzeumot, amely Magyarország kiemelkedő klasszicista épülete.",
+    "difficulty": "intermediate",
+    "tags": ["művészet", "építészet", "klasszicizmus", "Pollack Mihály"]
+  },
+  {
+    "question_text": "Ki festette Deák Ferenc és Liszt Ferenc portréját, és volt a korszak leghíresebb arcképfestője?",
+    "choice_a": "Munkácsy Mihály",
+    "choice_b": "Madarász Viktor",
+    "choice_c": "Barabás Miklós",
+    "choice_d": "Feszty Árpád",
+    "correct_answer": "C",
+    "explanation": "Barabás Miklós a korszak leghíresebb arcképfestője volt. Ismert portréi közé tartozik Deák Ferenc és Liszt Ferenc portréja.",
+    "difficulty": "intermediate",
+    "tags": ["művészet", "festészet", "arcképfestészet", "Barabás Miklós"]
+  },
+  {
+    "question_text": "Barabás Miklós nevéhez melyik művek fűződnek?",
+    "choice_a": "A magyarok bejövetele (Feszty-körkép)",
+    "choice_b": "Deák Ferenc és Liszt Ferenc portréja",
+    "choice_c": "Iparművészeti Múzeum tervezése",
+    "choice_d": "Fővárosi Állat- és Növénykert tervezése",
+    "correct_answer": "B",
+    "explanation": "Barabás Miklós a korszak leghíresebb arcképfestője volt. Ismert portréi: Deák Ferenc és Liszt Ferenc portréja.",
+    "difficulty": "intermediate",
+    "tags": ["művészet", "festészet", "arcképfestészet", "Barabás Miklós"]
+  }
+,
+  {
+    "question_text": "Ki festette 'A magyarok bejövetele' című körképet, ismertebb nevén a Feszty-körképet?",
+    "choice_a": "Munkácsy Mihály",
+    "choice_b": "Barabás Miklós",
+    "choice_c": "Feszty Árpád",
+    "choice_d": "Madarász Viktor",
+    "correct_answer": "C",
+    "explanation": "Feszty Árpád festette A magyarok bejövetele című körképet (Feszty-körkép). A történeti tárgyú festészet kiemelkedő alakja volt.",
+    "difficulty": "intermediate",
+    "tags": ["művészet", "festészet", "történelmi festészet", "Feszty Árpád"]
+  },
+  {
+    "question_text": "Feszty Árpád nevéhez melyik mű fűződik?",
+    "choice_a": "Deák Ferenc portréja",
+    "choice_b": "A magyarok bejövetele (Feszty-körkép)",
+    "choice_c": "Iparművészeti Múzeum tervezése",
+    "choice_d": "Magyar Nemzeti Múzeum tervezése",
+    "correct_answer": "B",
+    "explanation": "Feszty Árpád festette A magyarok bejövetele című körképet, ismertebb nevén a Feszty-körképet. A történeti tárgyú festészet kiemelkedő alakja volt.",
+    "difficulty": "intermediate",
+    "tags": ["művészet", "festészet", "történelmi festészet", "Feszty Árpád"]
+  },
+  {
+    "question_text": "Ki volt a történeti tárgyú festészet kiemelkedő alakja, akit a nemzeti kultúra megteremtésében játszott szerepéért ismerünk?",
+    "choice_a": "Barabás Miklós",
+    "choice_b": "Feszty Árpád",
+    "choice_c": "Munkácsy Mihály",
+    "choice_d": "Csontváry Kosztka Tivadar",
+    "correct_answer": "C",
+    "explanation": "Munkácsy Mihály a történeti tárgyú festészet kiemelkedő alakja volt. A nemzeti kultúra megteremtésében fontos szerepet játszott.",
+    "difficulty": "intermediate",
+    "tags": ["művészet", "festészet", "történelmi festészet", "Munkácsy Mihály"]
+  },
+  {
+    "question_text": "Munkácsy Mihály nevéhez melyik tevékenység fűződik?",
+    "choice_a": "Arcképfestészet (Deák Ferenc és Liszt Ferenc portréja)",
+    "choice_b": "Történeti tárgyú festészet, a nemzeti kultúra megteremtése",
+    "choice_c": "A magyarok bejövetele körkép",
+    "choice_d": "Iparművészeti Múzeum tervezése",
+    "correct_answer": "B",
+    "explanation": "Munkácsy Mihály a történeti tárgyú festészet kiemelkedő alakja volt, fontos szerepet játszott a nemzeti kultúra megteremtésében.",
+    "difficulty": "intermediate",
+    "tags": ["művészet", "festészet", "történelmi festészet", "Munkácsy Mihály"]
+  },
+  {
+    "question_text": "Ki tervezte az Iparművészeti Múzeumot, és volt a szecesszió legnevesebb magyar építésze?",
+    "choice_a": "Pollack Mihály",
+    "choice_b": "Kós Károly",
+    "choice_c": "Lechner Ödön",
+    "choice_d": "Feszty Árpád",
+    "correct_answer": "C",
+    "explanation": "Lechner Ödön a szecesszió legnevesebb magyar építésze volt. Legismertebb műve az Iparművészeti Múzeum.",
+    "difficulty": "intermediate",
+    "tags": ["művészet", "építészet", "szecesszió", "Lechner Ödön"]
+  },
+  {
+    "question_text": "Lechner Ödön nevéhez melyik épület fűződik?",
+    "choice_a": "Magyar Nemzeti Múzeum",
+    "choice_b": "Iparművészeti Múzeum",
+    "choice_c": "Fővárosi Állat- és Növénykert",
+    "choice_d": "Esterházy-kastély",
+    "correct_answer": "B",
+    "explanation": "Lechner Ödön a szecesszió legnevesebb magyar építésze volt. Legismertebb műve az Iparművészeti Múzeum.",
+    "difficulty": "intermediate",
+    "tags": ["művészet", "építészet", "szecesszió", "Lechner Ödön"]
+  },
+  {
+    "question_text": "Ki tervezte a Fővárosi Állat- és Növénykert épületeit szecessziós stílusban?",
+    "choice_a": "Lechner Ödön",
+    "choice_b": "Pollack Mihály",
+    "choice_c": "Kós Károly",
+    "choice_d": "Barabás Miklós",
+    "correct_answer": "C",
+    "explanation": "Kós Károly a szecesszió nevesebb magyar építésze volt. Legismertebb műve a Fővárosi Állat- és Növénykert épületeinek tervezése.",
+    "difficulty": "intermediate",
+    "tags": ["művészet", "építészet", "szecesszió", "Kós Károly"]
+  },
+  {
+    "question_text": "Kós Károly nevéhez melyik épület fűződik?",
+    "choice_a": "Iparművészeti Múzeum",
+    "choice_b": "Fővárosi Állat- és Növénykert",
+    "choice_c": "Magyar Nemzeti Múzeum",
+    "choice_d": "Esterházy-kastély",
+    "correct_answer": "B",
+    "explanation": "Kós Károly a szecesszió nevesebb magyar építésze volt. Legismertebb műve a Fővárosi Állat- és Növénykert épületeinek tervezése.",
+    "difficulty": "intermediate",
+    "tags": ["művészet", "építészet", "szecesszió", "Kós Károly"]
+  },
+  {
+    "question_text": "Ki volt az avantgárd mozgalom kiemelkedő magyar festője, akit különleges, vízionárius festményeiről ismerünk?",
+    "choice_a": "Rippl-Rónai József",
+    "choice_b": "Munkácsy Mihály",
+    "choice_c": "Csontváry Kosztka Tivadar",
+    "choice_d": "Szinyei Merse Pál",
+    "correct_answer": "C",
+    "explanation": "Csontváry Kosztka Tivadar az avantgárd mozgalmak kiemelkedő magyar képviselője volt, különleges, vízionárius festményeiről ismert.",
+    "difficulty": "intermediate",
+    "tags": ["művészet", "festészet", "avantgárd", "Csontváry Kosztka Tivadar"]
+  },
+  {
+    "question_text": "Csontváry Kosztka Tivadar melyik művészeti irányzat képviselője volt?",
+    "choice_a": "Klasszicizmus",
+    "choice_b": "Avantgárd mozgalmak",
+    "choice_c": "Impresszionizmus",
+    "choice_d": "Szecesszió (építészet)",
+    "correct_answer": "B",
+    "explanation": "Csontváry Kosztka Tivadar az avantgárd mozgalmak kiemelkedő magyar képviselője volt.",
+    "difficulty": "intermediate",
+    "tags": ["művészet", "festészet", "avantgárd", "Csontváry Kosztka Tivadar"]
+  },
+  {
+    "question_text": "Ki volt az impresszionista irányzat kiemelkedő magyar képviselője Szinyei Merse Pál mellett?",
+    "choice_a": "Munkácsy Mihály",
+    "choice_b": "Csontváry Kosztka Tivadar",
+    "choice_c": "Rippl-Rónai József",
+    "choice_d": "Feszty Árpád",
+    "correct_answer": "C",
+    "explanation": "Rippl-Rónai József az impresszionista irányzat kiemelkedő magyar képviselője volt Szinyei Merse Pál mellett.",
+    "difficulty": "intermediate",
+    "tags": ["művészet", "festészet", "impresszionizmus", "Rippl-Rónai József"]
+  },
+  {
+    "question_text": "Rippl-Rónai József melyik művészeti irányzat képviselője volt?",
+    "choice_a": "Avantgárd",
+    "choice_b": "Impresszionizmus",
+    "choice_c": "Klasszicizmus",
+    "choice_d": "Szecesszió (építészet)",
+    "correct_answer": "B",
+    "explanation": "Rippl-Rónai József az impresszionista irányzat kiemelkedő magyar képviselője volt.",
+    "difficulty": "intermediate",
+    "tags": ["művészet", "festészet", "impresszionizmus", "Rippl-Rónai József"]
+  },
+  {
+    "question_text": "Ki volt az impresszionista irányzat kiemelkedő magyar képviselője Rippl-Rónai József mellett?",
+    "choice_a": "Barabás Miklós",
+    "choice_b": "Szinyei Merse Pál",
+    "choice_c": "Munkácsy Mihály",
+    "choice_d": "Madarász Viktor",
+    "correct_answer": "B",
+    "explanation": "Szinyei Merse Pál az impresszionista irányzat kiemelkedő magyar képviselője volt Rippl-Rónai József mellett.",
+    "difficulty": "intermediate",
+    "tags": ["művészet", "festészet", "impresszionizmus", "Szinyei Merse Pál"]
+  },
+  {
+    "question_text": "Szinyei Merse Pál melyik művészeti irányzat képviselője volt?",
+    "choice_a": "Klasszicizmus",
+    "choice_b": "Avantgárd",
+    "choice_c": "Impresszionizmus",
+    "choice_d": "Történelmi festészet",
+    "correct_answer": "C",
+    "explanation": "Szinyei Merse Pál az impresszionista irányzat kiemelkedő magyar képviselője volt.",
+    "difficulty": "intermediate",
+    "tags": ["művészet", "festészet", "impresszionizmus", "Szinyei Merse Pál"]
+  }
+]

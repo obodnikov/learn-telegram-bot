@@ -1,0 +1,91 @@
+[
+  {
+    "question_text": "Ki szerezte a Himnusz zenéjét és a 'Hunyadi László' és 'Bánk bán' című történelmi operákat?",
+    "choice_a": "Liszt Ferenc",
+    "choice_b": "Bartók Béla",
+    "choice_c": "Erkel Ferenc",
+    "choice_d": "Kodály Zoltán",
+    "correct_answer": "C",
+    "explanation": "Erkel Ferenc kiemelkedő szerepet játszott a magyar nemzeti opera megteremtésében. Híres történelmi operái a Hunyadi László és a Bánk bán. Ő szerezte a Himnusz zenéjét is.",
+    "difficulty": "intermediate",
+    "tags": ["zene", "opera", "Erkel Ferenc", "Himnusz"]
+  },
+  {
+    "question_text": "Erkel Ferenc nevéhez melyik művek fűződnek?",
+    "choice_a": "Magyar rapszódiák és Koronázási mise",
+    "choice_b": "Himnusz zenéje, Hunyadi László és Bánk bán operák",
+    "choice_c": "A kékszakállú herceg vára és A fából faragott királyfi",
+    "choice_d": "Háry János daljáték",
+    "correct_answer": "B",
+    "explanation": "Erkel Ferenc a magyar nemzeti opera megteremtője. Művei: a Himnusz zenéje, a Hunyadi László és a Bánk bán című történelmi operák.",
+    "difficulty": "intermediate",
+    "tags": ["zene", "opera", "Erkel Ferenc"]
+  },
+  {
+    "question_text": "Ki szerezte a 'Magyar rapszódiák'-at és a 'Koronázási misé'-t, és minden idők egyik legnagyobb zongoristájaként tartják számon?",
+    "choice_a": "Erkel Ferenc",
+    "choice_b": "Liszt Ferenc",
+    "choice_c": "Bartók Béla",
+    "choice_d": "Kodály Zoltán",
+    "correct_answer": "B",
+    "explanation": "Liszt Ferenc (1811-1886) a 19. század nagy romantikus zeneszerzője, minden idők egyik legnagyobb zongoristája. Művei: Magyar rapszódiák (19 zongoradarab) és Koronázási mise.",
+    "difficulty": "intermediate",
+    "tags": ["zene", "romantika", "Liszt Ferenc"]
+  },
+  {
+    "question_text": "Liszt Ferenc nevéhez melyik művek fűződnek?",
+    "choice_a": "Himnusz zenéje és Bánk bán opera",
+    "choice_b": "Magyar rapszódiák és Koronázási mise",
+    "choice_c": "A kékszakállú herceg vára",
+    "choice_d": "Háry János daljáték",
+    "correct_answer": "B",
+    "explanation": "Liszt Ferenc (1811-1886) világszerte ismert művei: a Magyar rapszódiák (19 zongoradarab magyar népi és cigány dallamokon alapulva) és a Koronázási mise.",
+    "difficulty": "intermediate",
+    "tags": ["zene", "romantika", "Liszt Ferenc"]
+  }
+,
+  {
+    "question_text": "Ki szerezte 'A kékszakállú herceg vára' és 'A fából faragott királyfi' című operákat, és volt egyben népzenekutató is?",
+    "choice_a": "Kodály Zoltán",
+    "choice_b": "Liszt Ferenc",
+    "choice_c": "Bartók Béla",
+    "choice_d": "Erkel Ferenc",
+    "correct_answer": "C",
+    "explanation": "Bartók Béla zeneszerző, zongorista és népzenekutató. Ismert operái: A kékszakállú herceg vára és A fából faragott királyfi. Kodály Zoltánnal együtt jegyezték le a magyar népdalokat.",
+    "difficulty": "intermediate",
+    "tags": ["zene", "modernizmus", "Bartók Béla"]
+  },
+  {
+    "question_text": "Bartók Béla nevéhez melyik művek fűződnek?",
+    "choice_a": "Magyar rapszódiák és Koronázási mise",
+    "choice_b": "A kékszakállú herceg vára és A fából faragott királyfi",
+    "choice_c": "Háry János daljáték",
+    "choice_d": "Himnusz zenéje és Bánk bán opera",
+    "correct_answer": "B",
+    "explanation": "Bartók Béla ismert operái: A kékszakállú herceg vára és A fából faragott királyfi. Zeneszerző, zongorista és népzenekutató volt, aki Kodály Zoltánnal együtt jegyezte le a magyar népdalokat.",
+    "difficulty": "intermediate",
+    "tags": ["zene", "modernizmus", "Bartók Béla"]
+  },
+  {
+    "question_text": "Ki szerezte a 'Háry János' című daljátékot, és dolgozta ki a róla elnevezett zenei nevelési módszert?",
+    "choice_a": "Bartók Béla",
+    "choice_b": "Erkel Ferenc",
+    "choice_c": "Liszt Ferenc",
+    "choice_d": "Kodály Zoltán",
+    "correct_answer": "D",
+    "explanation": "Kodály Zoltán zeneszerző és népzenekutató. Műveiben a népzene köszön vissza, pl. Háry János című daljátéka. A zenei nevelésben jelentős szerepe volt, amelyet Kodály-módszerként ismerünk.",
+    "difficulty": "intermediate",
+    "tags": ["zene", "népzene", "Kodály Zoltán"]
+  },
+  {
+    "question_text": "Kodály Zoltán nevéhez melyik mű és módszer fűződik?",
+    "choice_a": "A kékszakállú herceg vára és népzenekutatás",
+    "choice_b": "Háry János daljáték és a Kodály-módszer (zenei nevelés)",
+    "choice_c": "Magyar rapszódiák és zongoravirtuozitás",
+    "choice_d": "Himnusz zenéje és nemzeti opera",
+    "correct_answer": "B",
+    "explanation": "Kodály Zoltán legismertebb műve a Háry János című daljáték. A zenei nevelésben jelentős szerepe volt, amelyet a mai napig alkalmaznak a pedagógiában Kodály-módszerként.",
+    "difficulty": "intermediate",
+    "tags": ["zene", "népzene", "Kodály Zoltán", "Kodály-módszer"]
+  }
+]

@@ -520,13 +520,15 @@ DATABASE DIAGNOSTIC TOOL
 **When to use**:
 - View all topics and their configurations
 - Sync topics from YAML to database
+- Add only new topics without updating existing ones
+- Update only existing topics without adding new ones
 - Deactivate/activate topics
 - Export database topics to YAML
 - Check differences between YAML and database
 
 **Commands**:
 
-### list - Show all topics
+### list - Show all topics with detailed configuration
 ```bash
 python scripts/manage_topics.py list
 ```
@@ -534,7 +536,7 @@ python scripts/manage_topics.py list
 **Output**:
 ```
 ================================================================================
-ALL TOPICS IN DATABASE
+ALL TOPICS IN DATABASE (DETAILED)
 ================================================================================
 
 Topic ID: 1
@@ -565,6 +567,68 @@ Active: 1
 Inactive: 1
 ================================================================================
 ```
+
+### show - Show compact list or specific topic details
+```bash
+# Show compact list of all topics (ID + name)
+python scripts/manage_topics.py show
+
+# Show specific topic details by ID
+python scripts/manage_topics.py show --id 3
+
+# Show specific topic details by name
+python scripts/manage_topics.py show --name "Hungarian Vocabulary - Everyday Life"
+```
+
+**Output (compact list)**:
+```
+================================================================================
+ALL TOPICS (ID + NAME)
+================================================================================
+
+ID     Status     Name
+--------------------------------------------------------------------------------
+1      ACTIVE     Hungarian Vocabulary - Everyday Life
+2      ACTIVE     Hungarian Vocabulary - Advanced
+3      INACTIVE   Hungarian Literature and Culture
+4      ACTIVE     Hungarian Vocabulary - Intermediate
+
+================================================================================
+Total: 4 topics (3 active, 1 inactive)
+================================================================================
+
+Tip: Use 'show --id <id>' or 'show --name "Topic Name"' for detailed view
+```
+
+**Output (specific topic)**:
+```
+================================================================================
+TOPIC DETAILS: Hungarian Vocabulary - Everyday Life
+================================================================================
+
+Topic ID: 1
+Name: Hungarian Vocabulary - Everyday Life
+Type: language
+Status: ACTIVE
+Created: 2025-01-15 10:30:00
+
+Configuration:
+  difficulty: intermediate
+  id: hungarian_vocabulary_everyday
+  name: Hungarian Vocabulary - Everyday Life
+  native_language: Russian
+  questions_per_batch: 10
+  target_language: Hungarian
+  type: language
+
+Questions: 15
+================================================================================
+```
+
+**Use cases**:
+- Quick reference to find topic IDs and names
+- Check topic status before operations
+- View detailed configuration of specific topics
 
 ### sync - Sync topics from YAML to database
 ```bash
@@ -609,29 +673,131 @@ Sync complete - 4 changes made
 - **Reactivates**: If topic was inactive and appears in YAML, it's reactivated
 - **Use `--dry-run`** first to preview changes
 
-### delete - Deactivate a topic (soft delete)
+### add - Add only new topics from YAML
 ```bash
-python scripts/manage_topics.py delete <topic_id>
+# Preview what would be added
+python scripts/manage_topics.py add --dry-run
+
+# Add all new topics
+python scripts/manage_topics.py add
+
+# Add specific topic by name
+python scripts/manage_topics.py add --name "Alkotmányos alapismeretek - Tudomány"
+
+# Preview specific topic
+python scripts/manage_topics.py add --name "Alkotmányos alapismeretek - Tudomány" --dry-run
 ```
 
-**Example**:
+**What it does**:
+- ✅ **Add** only topics that exist in YAML but not in database
+- ⏭️ **Skip** topics that already exist (no updates)
+- 🎯 **Target** specific topic by name with `--name`
+
+**Output**:
+```
+================================================================================
+ADDING NEW TOPICS FROM YAML TO DATABASE
+================================================================================
+
+Adding 7 new topic(s):
+  + Alkotmányos alapismeretek - Tudomány
+  + Alkotmányos alapismeretek - All names
+  + Alkotmányos alapismeretek - Művészet
+  + Alkotmányos alapismeretek - Történelmi személyek
+  + Alkotmányos alapismeretek - Irodalom
+  + Alkotmányos alapismeretek - Évszámok
+  + Alkotmányos alapismeretek - Zene
+
+================================================================================
+Add complete - 7 topic(s) added
+================================================================================
+```
+
+**Use cases**:
+- Adding new topics without touching existing ones
+- Incremental topic additions
+- Safe topic expansion without risk of changing existing configurations
+
+### update - Update only existing topics from YAML
 ```bash
-python scripts/manage_topics.py delete 2
+# Preview what would be updated
+python scripts/manage_topics.py update --dry-run
+
+# Update all existing topics
+python scripts/manage_topics.py update
+
+# Update specific topic by name
+python scripts/manage_topics.py update --name "Hungarian Vocabulary - Everyday Life"
+
+# Update specific topic by ID
+python scripts/manage_topics.py update --id 1
+
+# Preview specific topic update
+python scripts/manage_topics.py update --id 1 --dry-run
+```
+
+**What it does**:
+- ↻ **Update** only topics that exist in both YAML and database
+- ⏭️ **Skip** new topics (no additions)
+- 🎯 **Target** specific topic by name with `--name` or by ID with `--id`
+- 📊 **Show** changed fields for each topic
+
+**Output**:
+```
+================================================================================
+UPDATING EXISTING TOPICS FROM YAML
+================================================================================
+
+Updating 4 existing topic(s):
+  ↻ Hungarian Vocabulary - Everyday Life (ID: 1)
+    Changed fields: questions_per_batch, difficulty
+  ↻ Hungarian Vocabulary - Advanced (ID: 2)
+    Changed fields: target_language
+  ↻ Hungarian Literature and Culture (ID: 3)
+    No changes detected
+  ↻ Hungarian Vocabulary - Intermediate (ID: 4)
+    Changed fields: native_language
+
+================================================================================
+Update complete - 4 topic(s) updated
+================================================================================
+```
+
+**Use cases**:
+- Updating topic configurations without adding new topics
+- Applying configuration changes to existing topics
+- Reactivating inactive topics that are still in YAML
+- Targeted updates to specific topics
+
+### delete - Deactivate a topic (soft delete)
+```bash
+# Deactivate by ID with preview
+python scripts/manage_topics.py delete --id 3 --dry-run
+
+# Deactivate by ID
+python scripts/manage_topics.py delete --id 3
+
+# Deactivate by name
+python scripts/manage_topics.py delete --name "Old Topic"
+
+# Deactivate by name with preview
+python scripts/manage_topics.py delete --name "Old Topic" --dry-run
 ```
 
 **Output**:
 ```
 ================================================================================
-DEACTIVATING TOPIC ID: 2
+DEACTIVATING TOPIC
 ================================================================================
 
 Topic to deactivate:
+  ID: 2
   Name: Hungarian Literature and Culture
   Type: language
   Questions: 8
 
 Note: This will set is_active=False. The topic and its questions will be preserved.
-      You can reactivate it later with: python scripts/manage_topics.py activate 2
+      You can reactivate it later with: python scripts/manage_topics.py activate --id 2
 
 ✓ Topic 'Hungarian Literature and Culture' has been deactivated
 ================================================================================
@@ -645,21 +811,27 @@ Note: This will set is_active=False. The topic and its questions will be preserv
 
 ### activate - Reactivate a deactivated topic
 ```bash
-python scripts/manage_topics.py activate <topic_id>
-```
+# Activate by ID with preview
+python scripts/manage_topics.py activate --id 2 --dry-run
 
-**Example**:
-```bash
-python scripts/manage_topics.py activate 2
+# Activate by ID
+python scripts/manage_topics.py activate --id 2
+
+# Activate by name
+python scripts/manage_topics.py activate --name "Hungarian Literature and Culture"
+
+# Activate by name with preview
+python scripts/manage_topics.py activate --name "Hungarian Literature and Culture" --dry-run
 ```
 
 **Output**:
 ```
 ================================================================================
-ACTIVATING TOPIC ID: 2
+ACTIVATING TOPIC
 ================================================================================
 
 Topic to activate:
+  ID: 2
   Name: Hungarian Literature and Culture
   Type: language
   Questions: 8
@@ -792,10 +964,18 @@ python scripts/manage_topics.py list
 vim config/topics.yaml
 
 # 2. Preview changes
-python scripts/sync_topics.py --dry-run
+python scripts/manage_topics.py diff
 
-# 3. Apply changes
-python scripts/sync_topics.py
+# 3. Add only new topics (recommended for incremental additions)
+python scripts/manage_topics.py add --dry-run
+python scripts/manage_topics.py add
+
+# OR: Add specific topic by name
+python scripts/manage_topics.py add --name "New Topic Name"
+
+# OR: Full sync (add + update + deactivate)
+python scripts/manage_topics.py sync --dry-run
+python scripts/manage_topics.py sync
 
 # 4. Generate questions for new topic
 python scripts/generate_questions.py --topic <new_topic_id> --count 10
@@ -809,18 +989,32 @@ vim config/topics.yaml
 # 2. Preview changes
 python scripts/manage_topics.py diff
 
-# 3. Apply changes
-python scripts/sync_topics.py
+# 3. Update only existing topics (recommended for configuration changes)
+python scripts/manage_topics.py update --dry-run
+python scripts/manage_topics.py update
+
+# OR: Update specific topic by name
+python scripts/manage_topics.py update --name "Topic Name"
+
+# OR: Update specific topic by ID
+python scripts/manage_topics.py update --id 1
+
+# OR: Full sync (add + update + deactivate)
+python scripts/manage_topics.py sync
 ```
 
 ### Removing Topics
 ```bash
 # Option 1: Remove from YAML and sync (recommended)
 vim config/topics.yaml  # Remove topic entry
-python scripts/sync_topics.py  # Topic will be deactivated
+python scripts/manage_topics.py sync  # Topic will be deactivated
 
-# Option 2: Manually deactivate
-python scripts/manage_topics.py delete <topic_id>
+# Option 2: Manually deactivate by ID
+python scripts/manage_topics.py delete --id 3 --dry-run
+python scripts/manage_topics.py delete --id 3
+
+# Option 3: Manually deactivate by name
+python scripts/manage_topics.py delete --name "Old Topic"
 ```
 
 ### Backup and Restore

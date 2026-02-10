@@ -1,0 +1,291 @@
+[
+  {
+    "question_text": "Ki volt a magyar őshaza kutatója és nyelvtudós?",
+    "choice_a": "Bolyai János",
+    "choice_b": "Kőrösi-Csoma Sándor",
+    "choice_c": "Jedlik Ányos",
+    "choice_d": "Semmelweis Ignác",
+    "correct_answer": "B",
+    "explanation": "Kőrösi-Csoma Sándor a magyar őshaza kutatója és nyelvtudós volt. Útja során eljutott Tibetbe, ahol az első tibeti-angol szótárt és nyelvtant készítette el.",
+    "difficulty": "intermediate",
+    "tags": ["tudomány", "nyelvtudomány", "Kőrösi-Csoma Sándor"]
+  },
+  {
+    "question_text": "Kőrösi-Csoma Sándor nevéhez melyik tevékenység fűződik?",
+    "choice_a": "A dinamó-elv felfedezése",
+    "choice_b": "A magyar őshaza kutatása és nyelvtudomány",
+    "choice_c": "A C-vitamin felfedezése",
+    "choice_d": "A digitális számítógép kifejlesztése",
+    "correct_answer": "B",
+    "explanation": "Kőrösi-Csoma Sándor a magyar őshaza kutatója és nyelvtudós volt, aki Tibetben az első tibeti-angol szótárt és nyelvtant készítette el.",
+    "difficulty": "intermediate",
+    "tags": ["tudomány", "nyelvtudomány", "Kőrösi-Csoma Sándor"]
+  },
+  {
+    "question_text": "Melyik magyar matematikus nevéhez fűződik a nem-euklideszi geometria kidolgozása?",
+    "choice_a": "Neumann János",
+    "choice_b": "Szilárd Leó",
+    "choice_c": "Bolyai János",
+    "choice_d": "Jedlik Ányos",
+    "correct_answer": "C",
+    "explanation": "Bolyai János matematikus, Bolyai Farkas fia. Nevéhez fűződik a nem-euklideszi geometria kidolgozása, amely a modern matematika egyik alapvető eredménye.",
+    "difficulty": "intermediate",
+    "tags": ["tudomány", "matematika", "Bolyai János"]
+  },
+  {
+    "question_text": "Bolyai János nevéhez melyik tudományos eredmény fűződik?",
+    "choice_a": "A dinamó-elv felfedezése",
+    "choice_b": "A nem-euklideszi geometria kidolgozása",
+    "choice_c": "A C-vitamin felfedezése",
+    "choice_d": "Az első atomreaktor létrehozása",
+    "correct_answer": "B",
+    "explanation": "Bolyai János matematikus nevéhez fűződik a nem-euklideszi geometria kidolgozása. Apja, Bolyai Farkas szintén kiemelkedő matematikus volt.",
+    "difficulty": "intermediate",
+    "tags": ["tudomány", "matematika", "Bolyai János"]
+  }
+,
+  {
+    "question_text": "Ki volt a dinamó-elv felfedezője, akinek nevéhez a szódavízgyártás is fűződik?",
+    "choice_a": "Puskás Tivadar",
+    "choice_b": "Bláthy Ottó",
+    "choice_c": "Jedlik Ányos",
+    "choice_d": "Kandó Kálmán",
+    "correct_answer": "C",
+    "explanation": "Jedlik Ányos fizikus volt, a dinamó-elv felfedezője. A szódavízgyártás is az ő nevéhez fűződik.",
+    "difficulty": "intermediate",
+    "tags": ["tudomány", "fizika", "Jedlik Ányos"]
+  },
+  {
+    "question_text": "Jedlik Ányos nevéhez melyik felfedezések fűződnek?",
+    "choice_a": "A vezetékes telefonközpont feltalálása",
+    "choice_b": "A dinamó-elv felfedezése és a szódavízgyártás",
+    "choice_c": "A klóros fertőtlenítés jelentősége",
+    "choice_d": "A villamosított vasúti közlekedés",
+    "correct_answer": "B",
+    "explanation": "Jedlik Ányos fizikus volt, a dinamó-elv felfedezője. A szódavízgyártás is az ő nevéhez fűződik.",
+    "difficulty": "intermediate",
+    "tags": ["tudomány", "fizika", "Jedlik Ányos"]
+  },
+  {
+    "question_text": "Kit neveznek 'az anyák megmentőjének', aki felfedezte a klóros fertőtlenítés jelentőségét?",
+    "choice_a": "Szent-Györgyi Albert",
+    "choice_b": "Semmelweis Ignác",
+    "choice_c": "Jedlik Ányos",
+    "choice_d": "Neumann János",
+    "correct_answer": "B",
+    "explanation": "Semmelweis Ignác orvos, 'az anyák megmentője'. Felfedezte a klóros fertőtlenítés jelentőségét, amivel drasztikusan csökkentette a gyermekágyi láz okozta halálozást.",
+    "difficulty": "intermediate",
+    "tags": ["tudomány", "orvostudomány", "Semmelweis Ignác"]
+  },
+  {
+    "question_text": "Semmelweis Ignác nevéhez melyik felfedezés fűződik?",
+    "choice_a": "A C-vitamin felfedezése",
+    "choice_b": "A klóros fertőtlenítés jelentőségének felfedezése ('az anyák megmentője')",
+    "choice_c": "A dinamó-elv felfedezése",
+    "choice_d": "Az első atomreaktor létrehozása",
+    "correct_answer": "B",
+    "explanation": "Semmelweis Ignác orvos felfedezte a klóros fertőtlenítés jelentőségét. 'Az anyák megmentőjeként' ismert, mert felfedezése drasztikusan csökkentette a gyermekágyi láz okozta halálozást.",
+    "difficulty": "intermediate",
+    "tags": ["tudomány", "orvostudomány", "Semmelweis Ignác"]
+  },
+  {
+    "question_text": "Ki találta fel a vezetékes telefonközpontot?",
+    "choice_a": "Jedlik Ányos",
+    "choice_b": "Kandó Kálmán",
+    "choice_c": "Puskás Tivadar",
+    "choice_d": "Bláthy Ottó",
+    "correct_answer": "C",
+    "explanation": "Puskás Tivadar a vezetékes telefonközpont feltalálója volt.",
+    "difficulty": "intermediate",
+    "tags": ["tudomány", "feltaláló", "Puskás Tivadar"]
+  },
+  {
+    "question_text": "Puskás Tivadar nevéhez melyik találmány fűződik?",
+    "choice_a": "A dinamó-elv felfedezése",
+    "choice_b": "A vezetékes telefonközpont feltalálása",
+    "choice_c": "A villamosított vasúti közlekedés",
+    "choice_d": "A mágnesesség alkalmazhatósága",
+    "correct_answer": "B",
+    "explanation": "Puskás Tivadar a vezetékes telefonközpont feltalálója volt.",
+    "difficulty": "intermediate",
+    "tags": ["tudomány", "feltaláló", "Puskás Tivadar"]
+  }
+,
+  {
+    "question_text": "Ki fedezte fel a mágnesesség alkalmazhatóságát?",
+    "choice_a": "Jedlik Ányos",
+    "choice_b": "Bláthy Ottó",
+    "choice_c": "Zipernowsky Károly",
+    "choice_d": "Puskás Tivadar",
+    "correct_answer": "B",
+    "explanation": "Bláthy Ottó a mágnesesség alkalmazhatóságának felfedezője volt.",
+    "difficulty": "intermediate",
+    "tags": ["tudomány", "fizika", "Bláthy Ottó"]
+  },
+  {
+    "question_text": "Bláthy Ottó nevéhez melyik felfedezés fűződik?",
+    "choice_a": "A dinamó-elv felfedezése",
+    "choice_b": "A mágnesesség alkalmazhatóságának felfedezése",
+    "choice_c": "A villamosított vasúti közlekedés",
+    "choice_d": "A vezetékes telefonközpont",
+    "correct_answer": "B",
+    "explanation": "Bláthy Ottó a mágnesesség alkalmazhatóságának felfedezője volt.",
+    "difficulty": "intermediate",
+    "tags": ["tudomány", "fizika", "Bláthy Ottó"]
+  },
+  {
+    "question_text": "Ki fedezte fel a folyami erőművek energiatermelő lehetőségét?",
+    "choice_a": "Bláthy Ottó",
+    "choice_b": "Déri Miksa",
+    "choice_c": "Zipernowsky Károly",
+    "choice_d": "Kandó Kálmán",
+    "correct_answer": "B",
+    "explanation": "Déri Miksa a folyami erőművek energiatermelő lehetőségének feltalálója volt.",
+    "difficulty": "intermediate",
+    "tags": ["tudomány", "feltaláló", "Déri Miksa"]
+  },
+  {
+    "question_text": "Déri Miksa nevéhez melyik felfedezés fűződik?",
+    "choice_a": "A mágnesesség alkalmazhatósága",
+    "choice_b": "A folyami erőművek energiatermelő lehetőségének feltalálása",
+    "choice_c": "A váltakozó árammal történő világítás",
+    "choice_d": "A dinamó-elv felfedezése",
+    "correct_answer": "B",
+    "explanation": "Déri Miksa a folyami erőművek energiatermelő lehetőségének feltalálója volt.",
+    "difficulty": "intermediate",
+    "tags": ["tudomány", "feltaláló", "Déri Miksa"]
+  },
+  {
+    "question_text": "Kinek a nevéhez fűződik a váltakozó árammal történő világítás?",
+    "choice_a": "Bláthy Ottó",
+    "choice_b": "Déri Miksa",
+    "choice_c": "Zipernowsky Károly",
+    "choice_d": "Jedlik Ányos",
+    "correct_answer": "C",
+    "explanation": "Zipernowsky Károly nevéhez fűződik a váltakozó árammal történő világítás.",
+    "difficulty": "intermediate",
+    "tags": ["tudomány", "feltaláló", "Zipernowsky Károly"]
+  },
+  {
+    "question_text": "Zipernowsky Károly nevéhez melyik találmány fűződik?",
+    "choice_a": "A dinamó-elv felfedezése",
+    "choice_b": "A váltakozó árammal történő világítás",
+    "choice_c": "A villamosított vasúti közlekedés",
+    "choice_d": "A vezetékes telefonközpont",
+    "correct_answer": "B",
+    "explanation": "Zipernowsky Károly nevéhez fűződik a váltakozó árammal történő világítás.",
+    "difficulty": "intermediate",
+    "tags": ["tudomány", "feltaláló", "Zipernowsky Károly"]
+  }
+,
+  {
+    "question_text": "Ki volt a villamosított vasúti közlekedés feltalálója?",
+    "choice_a": "Zipernowsky Károly",
+    "choice_b": "Puskás Tivadar",
+    "choice_c": "Kandó Kálmán",
+    "choice_d": "Bláthy Ottó",
+    "correct_answer": "C",
+    "explanation": "Kandó Kálmán gépészmérnök volt, a villamosított vasúti közlekedés feltalálója.",
+    "difficulty": "intermediate",
+    "tags": ["tudomány", "feltaláló", "Kandó Kálmán"]
+  },
+  {
+    "question_text": "Kandó Kálmán nevéhez melyik találmány fűződik?",
+    "choice_a": "A váltakozó árammal történő világítás",
+    "choice_b": "A villamosított vasúti közlekedés feltalálása",
+    "choice_c": "A dinamó-elv felfedezése",
+    "choice_d": "A mágnesesség alkalmazhatósága",
+    "correct_answer": "B",
+    "explanation": "Kandó Kálmán gépészmérnök volt, a villamosított vasúti közlekedés feltalálója.",
+    "difficulty": "intermediate",
+    "tags": ["tudomány", "feltaláló", "Kandó Kálmán"]
+  },
+  {
+    "question_text": "Melyik magyar orvos kapott Nobel-díjat a C-vitaminnal kapcsolatos felfedezéseiért?",
+    "choice_a": "Semmelweis Ignác",
+    "choice_b": "Neumann János",
+    "choice_c": "Szent-Györgyi Albert",
+    "choice_d": "Szilárd Leó",
+    "correct_answer": "C",
+    "explanation": "Szent-Györgyi Albert orvos Nobel-díjat kapott a C-vitaminnal kapcsolatos felfedezéseiért.",
+    "difficulty": "intermediate",
+    "tags": ["tudomány", "orvostudomány", "Szent-Györgyi Albert", "Nobel-díj"]
+  },
+  {
+    "question_text": "Szent-Györgyi Albert nevéhez melyik felfedezés és díj fűződik?",
+    "choice_a": "A klóros fertőtlenítés és az 'anyák megmentője' cím",
+    "choice_b": "A C-vitamin felfedezése és Nobel-díj",
+    "choice_c": "Az első atomreaktor és Nobel-díj",
+    "choice_d": "A digitális számítógép kifejlesztése",
+    "correct_answer": "B",
+    "explanation": "Szent-Györgyi Albert orvos Nobel-díjat kapott a C-vitaminnal kapcsolatos felfedezéseiért.",
+    "difficulty": "intermediate",
+    "tags": ["tudomány", "orvostudomány", "Szent-Györgyi Albert", "Nobel-díj"]
+  },
+  {
+    "question_text": "Melyik magyar fizikus vett részt az első atomreaktor létrehozásában?",
+    "choice_a": "Teller Ede",
+    "choice_b": "Neumann János",
+    "choice_c": "Szilárd Leó",
+    "choice_d": "Szent-Györgyi Albert",
+    "correct_answer": "C",
+    "explanation": "Szilárd Leó fizikus részt vett az első atomreaktor létrehozásában.",
+    "difficulty": "intermediate",
+    "tags": ["tudomány", "fizika", "Szilárd Leó"]
+  },
+  {
+    "question_text": "Szilárd Leó nevéhez melyik tudományos eredmény fűződik?",
+    "choice_a": "A C-vitamin felfedezése",
+    "choice_b": "Az első atomreaktor létrehozásában való részvétel",
+    "choice_c": "A digitális számítógép kifejlesztése",
+    "choice_d": "Az első atombomba kifejlesztése",
+    "correct_answer": "B",
+    "explanation": "Szilárd Leó fizikus részt vett az első atomreaktor létrehozásában.",
+    "difficulty": "intermediate",
+    "tags": ["tudomány", "fizika", "Szilárd Leó"]
+  },
+  {
+    "question_text": "Melyik magyar származású matematikus nevéhez fűződik a digitális számítógép kifejlesztése?",
+    "choice_a": "Bolyai János",
+    "choice_b": "Szilárd Leó",
+    "choice_c": "Teller Ede",
+    "choice_d": "Neumann János",
+    "correct_answer": "D",
+    "explanation": "Neumann János magyar származású matematikus, a digitális számítógép kifejlesztése fűződik a nevéhez.",
+    "difficulty": "intermediate",
+    "tags": ["tudomány", "matematika", "Neumann János"]
+  },
+  {
+    "question_text": "Neumann János nevéhez melyik tudományos eredmény fűződik?",
+    "choice_a": "Az első atomreaktor létrehozása",
+    "choice_b": "A digitális számítógép kifejlesztése",
+    "choice_c": "A nem-euklideszi geometria",
+    "choice_d": "Az első atombomba kifejlesztése",
+    "correct_answer": "B",
+    "explanation": "Neumann János magyar származású matematikus, a digitális számítógép kifejlesztése fűződik a nevéhez.",
+    "difficulty": "intermediate",
+    "tags": ["tudomány", "matematika", "Neumann János"]
+  },
+  {
+    "question_text": "Melyik magyar atomfizikus vett részt az első atombomba kifejlesztésében?",
+    "choice_a": "Szilárd Leó",
+    "choice_b": "Neumann János",
+    "choice_c": "Teller Ede",
+    "choice_d": "Szent-Györgyi Albert",
+    "correct_answer": "C",
+    "explanation": "Teller Ede atomfizikus részt vett az első atombomba kifejlesztésében.",
+    "difficulty": "intermediate",
+    "tags": ["tudomány", "fizika", "Teller Ede"]
+  },
+  {
+    "question_text": "Teller Ede nevéhez melyik tudományos eredmény fűződik?",
+    "choice_a": "Az első atomreaktor létrehozása",
+    "choice_b": "Az első atombomba kifejlesztésében való részvétel",
+    "choice_c": "A digitális számítógép kifejlesztése",
+    "choice_d": "A C-vitamin felfedezése",
+    "correct_answer": "B",
+    "explanation": "Teller Ede atomfizikus részt vett az első atombomba kifejlesztésében.",
+    "difficulty": "intermediate",
+    "tags": ["tudomány", "fizika", "Teller Ede"]
+  }
+]
