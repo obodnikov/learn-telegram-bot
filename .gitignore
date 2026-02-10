@@ -60,3 +60,6 @@ learning_bot.db
 
 #Temporary files or local
 tmp/
+
+#KIRO
+.code_review

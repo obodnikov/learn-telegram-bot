@@ -520,6 +520,8 @@ DATABASE DIAGNOSTIC TOOL
 **When to use**:
 - View all topics and their configurations
 - Sync topics from YAML to database
+- Add only new topics without updating existing ones
+- Update only existing topics without adding new ones
 - Deactivate/activate topics
 - Export database topics to YAML
 - Check differences between YAML and database
@@ -608,6 +610,102 @@ Sync complete - 4 changes made
 - **Preserves progress**: All questions and user statistics remain intact
 - **Reactivates**: If topic was inactive and appears in YAML, it's reactivated
 - **Use `--dry-run`** first to preview changes
+
+### add - Add only new topics from YAML
+```bash
+# Preview what would be added
+python scripts/manage_topics.py add --dry-run
+
+# Add all new topics
+python scripts/manage_topics.py add
+
+# Add specific topic by name
+python scripts/manage_topics.py add --name "Alkotmányos alapismeretek - Tudomány"
+
+# Preview specific topic
+python scripts/manage_topics.py add --name "Alkotmányos alapismeretek - Tudomány" --dry-run
+```
+
+**What it does**:
+- ✅ **Add** only topics that exist in YAML but not in database
+- ⏭️ **Skip** topics that already exist (no updates)
+- 🎯 **Target** specific topic by name with `--name`
+
+**Output**:
+```
+================================================================================
+ADDING NEW TOPICS FROM YAML TO DATABASE
+================================================================================
+
+Adding 7 new topic(s):
+  + Alkotmányos alapismeretek - Tudomány
+  + Alkotmányos alapismeretek - All names
+  + Alkotmányos alapismeretek - Művészet
+  + Alkotmányos alapismeretek - Történelmi személyek
+  + Alkotmányos alapismeretek - Irodalom
+  + Alkotmányos alapismeretek - Évszámok
+  + Alkotmányos alapismeretek - Zene
+
+================================================================================
+Add complete - 7 topic(s) added
+================================================================================
+```
+
+**Use cases**:
+- Adding new topics without touching existing ones
+- Incremental topic additions
+- Safe topic expansion without risk of changing existing configurations
+
+### update - Update only existing topics from YAML
+```bash
+# Preview what would be updated
+python scripts/manage_topics.py update --dry-run
+
+# Update all existing topics
+python scripts/manage_topics.py update
+
+# Update specific topic by name
+python scripts/manage_topics.py update --name "Hungarian Vocabulary - Everyday Life"
+
+# Update specific topic by ID
+python scripts/manage_topics.py update --id 1
+
+# Preview specific topic update
+python scripts/manage_topics.py update --id 1 --dry-run
+```
+
+**What it does**:
+- ↻ **Update** only topics that exist in both YAML and database
+- ⏭️ **Skip** new topics (no additions)
+- 🎯 **Target** specific topic by name with `--name` or by ID with `--id`
+- 📊 **Show** changed fields for each topic
+
+**Output**:
+```
+================================================================================
+UPDATING EXISTING TOPICS FROM YAML
+================================================================================
+
+Updating 4 existing topic(s):
+  ↻ Hungarian Vocabulary - Everyday Life (ID: 1)
+    Changed fields: questions_per_batch, difficulty
+  ↻ Hungarian Vocabulary - Advanced (ID: 2)
+    Changed fields: target_language
+  ↻ Hungarian Literature and Culture (ID: 3)
+    No changes detected
+  ↻ Hungarian Vocabulary - Intermediate (ID: 4)
+    Changed fields: native_language
+
+================================================================================
+Update complete - 4 topic(s) updated
+================================================================================
+```
+
+**Use cases**:
+- Updating topic configurations without adding new topics
+- Applying configuration changes to existing topics
+- Reactivating inactive topics that are still in YAML
+- Targeted updates to specific topics
 
 ### delete - Deactivate a topic (soft delete)
 ```bash
@@ -792,10 +890,18 @@ python scripts/manage_topics.py list
 vim config/topics.yaml
 
 # 2. Preview changes
-python scripts/sync_topics.py --dry-run
+python scripts/manage_topics.py diff
 
-# 3. Apply changes
-python scripts/sync_topics.py
+# 3. Add only new topics (recommended for incremental additions)
+python scripts/manage_topics.py add --dry-run
+python scripts/manage_topics.py add
+
+# OR: Add specific topic by name
+python scripts/manage_topics.py add --name "New Topic Name"
+
+# OR: Full sync (add + update + deactivate)
+python scripts/manage_topics.py sync --dry-run
+python scripts/manage_topics.py sync
 
 # 4. Generate questions for new topic
 python scripts/generate_questions.py --topic <new_topic_id> --count 10
@@ -809,8 +915,18 @@ vim config/topics.yaml
 # 2. Preview changes
 python scripts/manage_topics.py diff
 
-# 3. Apply changes
-python scripts/sync_topics.py
+# 3. Update only existing topics (recommended for configuration changes)
+python scripts/manage_topics.py update --dry-run
+python scripts/manage_topics.py update
+
+# OR: Update specific topic by name
+python scripts/manage_topics.py update --name "Topic Name"
+
+# OR: Update specific topic by ID
+python scripts/manage_topics.py update --id 1
+
+# OR: Full sync (add + update + deactivate)
+python scripts/manage_topics.py sync
 ```
 
 ### Removing Topics
