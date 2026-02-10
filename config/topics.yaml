@@ -334,11 +334,13 @@ topics:
       Festők, építészek és kiemelkedő alkotásaik.
       Kérdések két irányban: alkotás→művész és művész→alkotás.
 
-  hungarian_const_all:
-    name: "Alkotmányos alapismeretek - All names"
+  hungarian_const_dates:
+    name: "Alkotmányos alapismeretek - Évszámok"
     type: manual
     difficulty: intermediate
     questions_per_batch: 10
     context: |
-      Magyar nevek az alkotmányos alapismeretek vizsgához.
+      Fontos évszámok és dátumok az alkotmányos alapismeretek vizsgához.
+      A magyar történelem, nemzetközi szervezetek és alkotmányos események
+      legfontosabb dátumai. Kérdések két irányban: esemény→dátum és dátum→esemény.
 
